@@ -8,7 +8,7 @@
     <meta name="description" content="Iris : découvre les films, séries, animés, mangas, jeux et livres faits pour toi, partage-les et parles-en." />
     <title>Iris</title>
     <!-- Version web d'Iris (24/12/2026). Réglages de react-native-web (https://necolas.github.io/react-native-web/docs/setup/#root-element)
-         + colonne au format téléphone sur grand écran (même largeur que celle déclarée dans src/web/setup.web.ts). -->
+         + format téléphone : colonne de 600 px au plus (même largeur que celle déclarée dans src/web/setup.web.ts). -->
     <style id="expo-reset">
       html,
       body {
@@ -24,13 +24,13 @@
         height: 100%;
         flex: 1;
         width: 100%;
-        max-width: 480px;
+        max-width: 600px;
         margin: 0 auto;
         position: relative;
         overflow: hidden;
         box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 48px rgba(0, 0, 0, 0.6);
       }
-      /* Ordinateur (data-layout posé par setup.web.ts) : toute la fenêtre, la colonne est dans WebColumn.web.tsx */
+      /* Grand écran (data-layout posé par setup.web.ts) : toute la fenêtre, la colonne est dans WebColumn.web.tsx */
       html[data-layout="desktop"] #root {
         max-width: none;
         box-shadow: none;
@@ -50,6 +50,6 @@
   <body>
     <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
     <div id="root"></div>
-  <script src="/iris-site/app/_expo/static/js/web/AppEntry-d21379d21a8b965bafc5600592a73a14.js" defer></script>
+  <script src="/iris-site/app/_expo/static/js/web/AppEntry-dc0730a87874f6b4aa85850fd18d5b4c.js" defer></script>
 </body>
 </html>
