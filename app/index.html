@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0A0F" />
+    <meta name="description" content="Iris : découvre les films, séries, animés, mangas, jeux et livres faits pour toi, partage-les et parles-en." />
+    <title>Iris</title>
+    <!-- Version web d'Iris (24/12/2026). Réglages de react-native-web (https://necolas.github.io/react-native-web/docs/setup/#root-element)
+         + colonne au format téléphone sur grand écran (même largeur que celle déclarée dans src/web/setup.web.ts). -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+        background: #050507;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 48px rgba(0, 0, 0, 0.6);
+      }
+    </style>
+  <link rel="icon" href="/iris-site/app/favicon.ico" /></head>
+
+  <body>
+    <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
+    <div id="root"></div>
+  <script src="/iris-site/app/_expo/static/js/web/AppEntry-3d402b7ad35eb1403ef7a739fd5965e0.js" defer></script>
+</body>
+</html>
