@@ -30,12 +30,26 @@
         overflow: hidden;
         box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 48px rgba(0, 0, 0, 0.6);
       }
+      /* Ordinateur (data-layout posé par setup.web.ts) : toute la fenêtre, la colonne est dans WebColumn.web.tsx */
+      html[data-layout="desktop"] #root {
+        max-width: none;
+        box-shadow: none;
+      }
+      /* Fenêtres (Modal de react-native-web, ajoutées à body) : leur contenu tient dans la colonne de l'app,
+         dont setup.web.ts tient la position à jour. Le reste de la fenêtre bloque les clics (un clic ferme). */
+      body > div:not(#root) div[aria-modal="true"] > div {
+        position: absolute !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: var(--iris-col-left, 0px) !important;
+        width: var(--iris-col-width, 100%) !important;
+      }
     </style>
   <link rel="icon" href="/iris-site/app/favicon.ico" /></head>
 
   <body>
     <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
     <div id="root"></div>
-  <script src="/iris-site/app/_expo/static/js/web/AppEntry-14e8b08aa02cbac499ff4bd875b24aed.js" defer></script>
+  <script src="/iris-site/app/_expo/static/js/web/AppEntry-963b3428068f0d89833e53d185a6503f.js" defer></script>
 </body>
 </html>
