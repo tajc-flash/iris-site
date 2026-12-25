@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iris</title>
-  <meta name="description" content="Iris : recommandations de films, séries, anime, manga, jeux et livres.">
+  <meta name="description" content="Iris : recommandations de films, séries, animés, mangas, jeux et livres, à partager avec tes amis. Sur Android et dans ton navigateur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Iris">
+  <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres faits pour toi : découvre, partage, parles-en avec tes amis.">
+  <meta property="og:url" content="https://tajc-flash.github.io/iris-site/">
+  <meta property="og:image" content="https://tajc-flash.github.io/iris-site/app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="app/favicon.ico">
   <style>
-    :root { --bg: #faf8f5; --fg: #1d1b19; --muted: #5f5a54; --accent: #9a6b1f; }
+    :root { --bg: #faf8f5; --fg: #1d1b19; --muted: #5f5a54; --accent: #9a6b1f; --btn-fg: #fff; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #141311; --fg: #ece8e2; --muted: #a8a199; --accent: #d9a54a; }
+      :root { --bg: #141311; --fg: #ece8e2; --muted: #a8a199; --accent: #d9a54a; --btn-fg: #1d1208; }
     }
     body { margin: 0; background: var(--bg); color: var(--fg);
       font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -16,13 +25,21 @@
     h1 { font-size: 34px; margin: 0 0 8px; color: var(--accent); letter-spacing: .04em; }
     p { color: var(--muted); }
     a { color: var(--accent); }
+    .cta { display: inline-block; margin: 12px 0 28px; padding: 12px 22px; border-radius: 999px; background: var(--accent);
+      color: var(--btn-fg); font-weight: 700; text-decoration: none; }
+    ul { padding-left: 20px; }
   </style>
 </head>
 <body>
 <main>
   <h1>Iris</h1>
-  <p>Application Android de recommandations : films, séries, anime, manga, jeux et livres, avec tes amis.</p>
+  <p>Recommandations de films, séries, animés, mangas, jeux et livres, à partager et à commenter avec tes amis. Sur Android et dans ton
+    navigateur, avec le même compte.</p>
+  <a class="cta" href="app/">Ouvrir Iris dans le navigateur</a>
   <ul>
+    <li><a href="aide/">Aide</a></li>
+    <li><a href="conditions/">Conditions d'utilisation</a></li>
+    <li><a href="confidentialite/">Politique de confidentialité</a></li>
     <li><a href="suppression-compte/">Supprimer son compte et ses données</a></li>
   </ul>
 </main>
