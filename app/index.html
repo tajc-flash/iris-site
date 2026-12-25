@@ -7,6 +7,25 @@
     <meta name="theme-color" content="#0A0A0F" />
     <meta name="description" content="Iris : découvre les films, séries, animés, mangas, jeux et livres faits pour toi, partage-les et parles-en." />
     <title>Iris</title>
+    <!-- Installation (écran d'accueil, application de bureau) et notifications : manifest + service worker (sw.js) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Iris" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- Aperçu des liens partagés (WhatsApp, Messenger, Discord, X…). Adresses complètes : les robots ne
+         lisent pas le JavaScript, l'aperçu est le même pour tous les liens de l'app (#/film/…). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iris" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Iris" />
+    <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres faits pour toi : découvre, partage, parles-en avec tes amis." />
+    <meta property="og:url" content="https://tajc-flash.github.io/iris-site/app/" />
+    <meta property="og:image" content="https://tajc-flash.github.io/iris-site/app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo d'Iris : films, séries, animés, mangas, jeux et livres faits pour toi" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Version web d'Iris (24/12/2026). Réglages de react-native-web (https://necolas.github.io/react-native-web/docs/setup/#root-element)
          + format téléphone : colonne de 600 px au plus (même largeur que celle déclarée dans src/web/setup.web.ts). -->
     <style id="expo-reset">
@@ -50,6 +69,6 @@
   <body>
     <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
     <div id="root"></div>
-  <script src="/iris-site/app/_expo/static/js/web/AppEntry-4aac06999930372fd2a84f2f16b603c8.js" defer></script>
+  <script src="/iris-site/app/_expo/static/js/web/AppEntry-16a5d8ed7137a139fd7599ce9418b7b5.js" defer></script>
 </body>
 </html>
