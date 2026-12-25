@@ -54,10 +54,12 @@
       <li>Iris sert à découvrir des films, séries, animés, mangas, jeux et livres, à les partager et à en discuter.</li>
       <li>Pas de publicité, pas de revente de données, pas d'outil de mesure d'audience ni de pistage, pas de cookie publicitaire.</li>
       <li>Tes données sont hébergées dans l'Union européenne (Allemagne).</li>
-      <li>Pour tes recommandations, une IA (Claude, d'Anthropic) peut lire tes goûts : ta phrase de goûts, les genres
-        que tu as choisis et les titres que tu as gardés ou passés. Jamais ton nom ni ton e-mail.</li>
+      <li>Les traces de ton utilisation sont effacées automatiquement au bout de <strong>12 mois</strong> au plus
+        (6 mois pour les notifications lues).</li>
+      <li>Les bandes-annonces viennent de YouTube : rien n'est chargé depuis YouTube avant que tu touches « Lire ».</li>
       <li>Iris est réservé aux personnes de <strong>13 ans ou plus</strong>.</li>
-      <li>Tu peux supprimer ton compte et toutes tes données à tout moment, depuis l'application.</li>
+      <li>Tu peux télécharger une copie de tes données, et supprimer ton compte et toutes tes données à tout moment, depuis
+        l'application.</li>
     </ul>
   </section>
 
@@ -82,8 +84,11 @@
       et quelques signaux d'intérêt (temps passé sur une carte, fiche ouverte, bande-annonce regardée). Ils servent à tes recommandations.</li>
     <li><strong>Ton activité sociale</strong> : abonnements, abonnés, J'aime, reposts, signets, vues de posts, notifications,
       invitations aux salons (le salon, qui invite, qui est invité, la réponse et sa date).</li>
-    <li><strong>Des informations techniques</strong> : identifiant de notification de ton téléphone ou abonnement aux notifications de
-      ton navigateur (seulement si tu les actives), date de ta dernière connexion, réglages de l'application.</li>
+    <li><strong>Des suggestions de profils</strong> : un score de proximité entre tes goûts et ceux d'autres membres, pour te proposer
+      des profils qui te ressemblent.</li>
+    <li><strong>Des informations techniques</strong> : pour chaque connexion à ton compte, l'adresse IP et le type d'appareil (navigateur
+      ou modèle de téléphone) ; identifiant de notification de ton téléphone ou abonnement aux notifications de ton navigateur
+      (seulement si tu les actives) ; date de ta dernière connexion et heure de ta dernière activité ; réglages de l'application.</li>
   </ul>
   <h3>Ce qui reste dans ton appareil</h3>
   <p>Sur ton téléphone comme dans ton navigateur (version web, stockage local du navigateur), Iris garde ta session de connexion, tes
@@ -100,7 +105,8 @@
     <li><strong>Te recommander des œuvres</strong> qui te correspondent, à partir de tes goûts et de tes réactions : c'est le cœur du service.
       Nous mesurons aussi, en statistiques globales et anonymes, si les recommandations plaisent, pour les améliorer.</li>
     <li><strong>T'envoyer des notifications</strong> (nouveaux abonnés, réponses, messages, rappels) : seulement si tu les autorises sur ton téléphone ou dans ton navigateur ; tu les règles dans Paramètres.</li>
-    <li><strong>Assurer la sécurité et la modération</strong> : traiter les signalements, prévenir les abus.</li>
+    <li><strong>Assurer la sécurité et la modération</strong> : protéger ton compte (connexions et appareils), traiter les signalements,
+      prévenir les abus.</li>
   </ul>
 
   <h2>4. Qui voit tes données</h2>
@@ -113,39 +119,54 @@
       que tu acceptes.</li>
     <li><strong>Une invitation à un salon</strong> n'est visible que par la personne invitée, celle qui invite et les admins du salon. On ne
       peut inviter que des membres qu'on suit, et on n'entre dans le salon que si on accepte.</li>
+    <li><strong>Ton statut « en ligne »</strong> n'est visible que par les personnes avec qui tu as une conversation privée (et par les
+      membres d'un salon pendant que tu y es). Les heures de ta dernière activité ne sont lisibles par
+      personne d'autre que nos serveurs. Tu peux cacher ton statut : Paramètres &gt; Confidentialité &gt; « Afficher mon statut en
+      ligne » ; tu ne vois alors plus celui des autres.</li>
     <li><strong>Tes messages privés</strong> ne sont visibles que par toi et ton interlocuteur, et les messages d'un salon par ses membres.
-      Ils sont protégés par des règles d'accès sur nos serveurs, mais ne sont pas chiffrés de bout en bout.</li>
+      Ils sont protégés par des règles d'accès sur nos serveurs, mais ne sont pas chiffrés de bout en bout. Tu peux supprimer un message
+      que tu as envoyé : il disparaît aussi chez ton interlocuteur ou dans le salon, avec sa photo ou son message audio.</li>
     <li><strong>Nos prestataires</strong>, uniquement pour ce qui est décrit ci-dessous.</li>
   </ul>
 
   <h2>5. Nos prestataires</h2>
   <ul>
-    <li><strong>Supabase</strong> : hébergement de la base de données, des fichiers et des fonctions du serveur, dans l'Union européenne
-      (Francfort, Allemagne).</li>
-    <li><strong>Anthropic (Claude)</strong>, États-Unis : l'IA qui aide à choisir tes recommandations. Elle reçoit ta phrase de goûts, les genres
-      que tu as choisis et les titres que tu as gardés ou passés, avec un identifiant technique : <strong>jamais ton nom, ton pseudo ni ton
-      e-mail</strong>. Anthropic n'utilise pas ces données pour entraîner ses modèles et les efface de ses serveurs sous 30 jours, sauf en cas
-      d'utilisation abusive ou d'obligation légale
-      (<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">politique d'Anthropic</a>).
-      Le transfert vers les États-Unis est encadré par les clauses contractuelles types de la Commission européenne.</li>
-    <li><strong>Expo et Google (Firebase Cloud Messaging)</strong> : acheminement des notifications vers ton téléphone (identifiant de
-      notification et texte de la notification).</li>
+    <li><strong>Supabase</strong> : hébergement de la base de données et des fichiers dans l'Union européenne (Francfort, Allemagne). Les
+      fonctions du serveur s'exécutent dans le centre de données de Supabase le plus proche de l'appareil qui les appelle (en Europe pour
+      un membre en Europe). Les équipes de Supabase situées hors de l'Union européenne n'y accèdent que pour faire fonctionner le service,
+      dans le cadre des clauses contractuelles types de la Commission européenne.</li>
+    <li><strong>Expo et Google (Firebase Cloud Messaging)</strong>, États-Unis : acheminement des notifications vers ton téléphone
+      (identifiant de notification et texte de la notification).</li>
     <li><strong>Le service de notifications de ton navigateur</strong> (Google pour Chrome, Mozilla pour Firefox, Microsoft pour Edge,
       Apple pour Safari), si tu actives les notifications de la version web : il reçoit l'adresse de ton abonnement et la notification
       <strong>chiffrée</strong>, qu'il ne peut pas lire (norme Web Push).</li>
-    <li><strong>GitHub (GitHub Pages)</strong>, États-Unis : hébergement de ce site et de la version web d'Iris. Quand tu les ouvres, GitHub
-      reçoit l'adresse IP de ton appareil (journaux techniques), mais aucune donnée de ton compte : la version web parle directement à nos
-      serveurs en Europe.</li>
+    <li><strong>GitHub (GitHub Pages)</strong>, États-Unis : hébergement de ce site, de la version web d'Iris et de la page du lecteur de
+      bandes-annonces de l'application. Quand tu les ouvres, GitHub reçoit l'adresse IP de ton appareil (journaux techniques), mais aucune
+      donnée de ton compte : la version web parle directement à nos serveurs en Europe.</li>
+    <li><strong>YouTube (Google)</strong>, États-Unis : lecture des bandes-annonces. Rien n'est chargé depuis YouTube avant que tu touches
+      « Lire », sauf si tu actives Paramètres &gt; Vidéos &gt; « Lecture automatique des bandes-annonces » (éteint par défaut). La vidéo est
+      lue en mode « sans cookie » de YouTube (<code>youtube-nocookie.com</code>), mais YouTube reçoit alors l'adresse IP de ton appareil et
+      peut y enregistrer ses propres traceurs : c'est pourquoi Iris attend ton geste. Une bande-annonce Dailymotion s'ouvre sur le site de
+      Dailymotion, seulement quand tu la touches.</li>
     <li><strong>Sources d'informations sur les œuvres</strong> : TMDB (films et séries), AniList (animés et mangas), IGDB (jeux), Open Library
-      et Google Books (livres), Wikipédia et Wikidata, Google Traduction (traduction de résumés d'animés), YouTube et Dailymotion (lecture des
-      bandes-annonces). Quand l'application les interroge, elles reçoivent l'adresse IP de ton appareil et la recherche ou l'œuvre
-      demandée, mais aucune donnée de ton compte. Les disponibilités sur les plateformes de streaming viennent de JustWatch, par TMDB.</li>
+      et Google Books (livres), Wikipédia et Wikidata, Google Traduction (traduction de résumés d'animés). Quand l'application les
+      interroge, elles reçoivent l'adresse IP de ton appareil et la recherche ou l'œuvre demandée, mais aucune donnée de ton compte. Les
+      disponibilités sur les plateformes de streaming viennent de JustWatch, par TMDB.</li>
   </ul>
+  <p>Pour les transferts de données hors de l'Union européenne, nos prestataires s'appuient sur le cadre de protection des données
+    UE–États-Unis (Data Privacy Framework) ou sur les clauses contractuelles types de la Commission européenne.</p>
   <p>Nous ne vendons pas tes données et ne les partageons avec aucun annonceur.</p>
 
   <h2>6. Combien de temps nous les gardons</h2>
   <ul>
-    <li>Tant que ton compte existe. Tu peux à tout moment modifier ou effacer ta phrase de goûts, tes contenus et tes réglages.</li>
+    <li>Ton compte, ton profil, tes listes, tes contenus et tes messages : tant que ton compte existe. Tu peux à tout moment modifier ou
+      effacer ta phrase de goûts, tes posts, tes messages et tes réglages.</li>
+    <li>Les traces de ton utilisation sont effacées automatiquement chaque nuit : tes réactions et signaux d'intérêt servant aux
+      recommandations, les vues de posts et de classements au bout de <strong>12 mois</strong> ; les notifications au bout de
+      <strong>6 mois</strong> une fois lues, de <strong>12 mois</strong> sinon. Les photos et messages audio que plus aucun message ne
+      cite (salon supprimé, message supprimé) et la photo d'un salon supprimé sont effacés dans les deux jours.</li>
+    <li>Les connexions à ton compte (adresse IP, type d'appareil) sont gardées tant que tu restes connecté sur l'appareil concerné ; la
+      déconnexion les efface.</li>
     <li>Quand tu supprimes ton compte, tes données sont supprimées immédiatement
       (<a href="../suppression-compte/">détail de ce qui est supprimé et conservé</a>). Des copies techniques peuvent subsister quelques
       semaines dans les journaux et sauvegardes de notre hébergeur avant d'être effacées automatiquement.</li>
@@ -154,14 +175,18 @@
 
   <h2>7. Tes droits</h2>
   <p>Tu peux accéder à tes données, les corriger, les effacer, en demander une copie, t'opposer à un traitement ou demander sa limitation.
-    La plupart se font directement dans l'application (profil, réglages, phrase de goûts, suppression du compte). Pour le reste, écris à
+    La plupart se font directement dans l'application (profil, réglages, phrase de goûts, suppression du compte). Pour obtenir une copie
+    de tes données : Paramètres &gt; Tes données &gt; « Télécharger mes données » (un fichier JSON avec ton compte, tes connexions, ton
+    profil, tes listes, tes contenus, les messages que tu as envoyés, tes notifications et les données servant à tes recommandations).
+    Pour le reste, écris à
     <a class="mail" href="mailto:atonouewa2022@gmail.com?subject=Donn%C3%A9es%20personnelles%20Iris">atonouewa2022@gmail.com</a> depuis
     l'adresse de ton compte : nous répondons sous un mois. Tu peux aussi saisir l'autorité de protection des données de ton pays
     (en France, la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>).</p>
 
   <h2>8. Âge minimum</h2>
-  <p>Iris est réservé aux personnes de 13 ans ou plus : chaque nouveau compte le confirme à l'inscription. Si nous apprenons qu'un compte
-    appartient à une personne plus jeune, nous le supprimons.</p>
+  <p>Iris est réservé aux personnes de 13 ans ou plus : chaque nouveau compte le confirme à l'inscription, et les comptes créés avant
+    cette question le confirment à leur prochaine ouverture de l'application. Une personne qui indique avoir moins de 13 ans peut
+    supprimer son compte tout de suite. Si nous apprenons qu'un compte appartient à une personne plus jeune, nous le supprimons.</p>
 
   <h2>9. Sécurité</h2>
   <p>Les échanges avec nos serveurs sont chiffrés (HTTPS). Chaque donnée n'est accessible qu'aux personnes autorisées par des règles d'accès
@@ -179,19 +204,30 @@
       <li><strong>Iris</strong> (Android, <code>com.tajc.irisapp</code>, and the <a href="../app/">web version</a>), published by the Iris team, collects your account (email, password stored hashed, first name),
         confirmation that you are 13 or older, your profile, your tastes (including an optional "taste sentence"), your content (posts, reviews,
         rankings, private and group messages, audio, images, videos) and your reactions to works, to run the app and recommend works to you.</li>
-      <li>No ads, no data sales, no analytics or tracking tools. Data is hosted in the EU (Supabase, Frankfurt, Germany).</li>
-      <li>To pick your recommendations, an AI (Claude by Anthropic, USA) may receive your taste sentence, chosen genres and the titles you
-        kept or skipped, with a technical ID: never your name, username or email. Anthropic does not train on this data and deletes it within
-        30 days, except for abuse or legal obligations. Transfers are covered by EU Standard Contractual Clauses.</li>
+      <li>No ads, no data sales, no analytics or tracking tools. Data is stored in the EU (Supabase, Frankfurt, Germany); server functions
+        run in the Supabase data centre closest to the caller.</li>
+      <li>We also keep, for each sign-in, your IP address and device type (until you sign out on that device), your last activity time
+        (only our servers can read it; your online status is shown only to people you have a private conversation with, and you can
+        hide it in Settings &gt; Privacy, which also hides theirs from you) and taste-similarity scores used to suggest profiles.</li>
       <li>Notifications go through Expo and Google Firebase Cloud Messaging (phones) or, if you turn them on, your browser's push service
-        (encrypted, unreadable by it). The website and web version are hosted by GitHub Pages (USA), which sees your IP address but no
-        account data. Your session, display settings and copies of recent screens stay on your device (browser local storage), with no
-        advertising or analytics cookies. Information sources (TMDB, AniList, IGDB, Open Library, Google Books,
-        Wikipedia, Wikidata, Google Translate, YouTube, Dailymotion) receive your device's IP address and the requested work, never your account data.</li>
+        (encrypted, unreadable by it). The website, the web version and the app's trailer player page are hosted by GitHub Pages (USA),
+        which sees your IP address but no account data. Your session, display settings and copies of recent screens stay on your device
+        (browser local storage), with no advertising or analytics cookies. Information sources (TMDB, AniList, IGDB, Open Library,
+        Google Books, Wikipedia, Wikidata, Google Translate) receive your device's IP address and the requested work, never your account
+        data.</li>
+      <li>Trailers come from YouTube (Google, USA): nothing is loaded from YouTube until you tap "Play", unless you turn on trailer
+        autoplay in Settings &gt; Videos (off by default). Videos use YouTube's privacy-enhanced mode (youtube-nocookie.com), but YouTube
+        then sees your IP address and may store its own trackers. Transfers outside the EU rely on the EU-US Data Privacy Framework or
+        the European Commission's Standard Contractual Clauses.</li>
       <li>Data is kept while your account exists and deleted immediately when you delete your account (see the
-        <a href="../suppression-compte/">account deletion page</a>).</li>
-      <li>You can access, correct, delete, export or object: most of it in the app, otherwise email
-        <a class="mail" href="mailto:atonouewa2022@gmail.com?subject=Iris%20personal%20data">atonouewa2022@gmail.com</a>. Iris is for people aged 13 or older.</li>
+        <a href="../suppression-compte/">account deletion page</a>). Usage traces are deleted automatically: interactions and interest
+        signals used for recommendations, post and ranking views after 12 months; notifications after 6 months once read, 12 months
+        otherwise; photos and voice messages no longer used by any message (deleted chat room or message) and the photo of a deleted
+        chat room within two days. You can delete messages you sent, for everyone.</li>
+      <li>You can access, correct, delete or object: most of it in the app. Download a copy of your data in Settings &gt; Your data
+        &gt; "Download my data" (JSON file). Otherwise email
+        <a class="mail" href="mailto:atonouewa2022@gmail.com?subject=Iris%20personal%20data">atonouewa2022@gmail.com</a>. Iris is for
+        people aged 13 or older; accounts created before the age question confirm it the next time they open the app.</li>
     </ul>
   </section>
 
