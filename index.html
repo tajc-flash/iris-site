@@ -2,11 +2,15 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Iris</title>
-  <meta name="description" content="Iris : recommandations de films, séries, animés, mangas, jeux et livres, à partager avec tes amis. Sur Android et dans ton navigateur.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iris : films, séries, animés, mangas, jeux et livres faits pour toi</title>
+  <meta name="description" content="Iris apprend tes goûts et te propose les films, séries, animés, mangas, jeux et livres que tu vas aimer, te dit où les regarder en France et te permet d'en parler avec tes amis. Gratuite, sans publicité.">
+  <meta name="theme-color" content="#0A0A0F">
+  <link rel="canonical" href="https://moniris.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Iris">
+  <meta property="og:site_name" content="Iris">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Iris : les œuvres faites pour toi">
   <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres faits pour toi : découvre, partage, parles-en avec tes amis.">
   <meta property="og:url" content="https://moniris.app/">
   <meta property="og:image" content="https://moniris.app/app/og-image.png">
@@ -14,34 +18,357 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="app/favicon.ico">
-  <style>
-    :root { --bg: #faf8f5; --fg: #1d1b19; --muted: #5f5a54; --accent: #9a6b1f; --btn-fg: #fff; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #141311; --fg: #ece8e2; --muted: #a8a199; --accent: #d9a54a; --btn-fg: #1d1208; }
-    }
-    body { margin: 0; background: var(--bg); color: var(--fg);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    main { max-width: 680px; margin: 0 auto; padding: 56px 16px; }
-    h1 { font-size: 34px; margin: 0 0 8px; color: var(--accent); letter-spacing: .04em; }
-    p { color: var(--muted); }
-    a { color: var(--accent); }
-    .cta { display: inline-block; margin: 12px 0 28px; padding: 12px 22px; border-radius: 999px; background: var(--accent);
-      color: var(--btn-fg); font-weight: 700; text-decoration: none; }
-    ul { padding-left: 20px; }
-  </style>
+  <!-- Installer Iris depuis cette page (boutons « Installer Iris », installer.js) : manifeste de l'app web -->
+  <link rel="manifest" href="app/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+  <link rel="preload" href="fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js"></script>
+  <script src="installer.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Iris</h1>
-  <p>Recommandations de films, séries, animés, mangas, jeux et livres, à partager et à commenter avec tes amis. Sur Android et dans ton
-    navigateur, avec le même compte.</p>
-  <a class="cta" href="app/">Ouvrir Iris dans le navigateur</a>
-  <ul>
-    <li><a href="aide/">Aide</a></li>
-    <li><a href="conditions/">Conditions d'utilisation</a></li>
-    <li><a href="confidentialite/">Politique de confidentialité</a></li>
-    <li><a href="suppression-compte/">Supprimer son compte et ses données</a></li>
-  </ul>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- Dégradés du logo (géométrie : src/components/brand/irisGeometry.ts) et icônes -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="irisGlow"><stop offset="0" stop-color="#E8AA40" stop-opacity=".47"/><stop offset="1" stop-color="#E8AA40" stop-opacity="0"/></radialGradient>
+    <radialGradient id="irisCore" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F5C860"/><stop offset="1" stop-color="#E8AA40"/></radialGradient>
+  </defs>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.3 5.8l-.6 2a3 3 0 0 1-5.2 1L14.5 15h-5L8 16.8a3 3 0 0 1-5.2-1l-.6-2A4.5 4.5 0 0 1 6.5 8z"/><path d="M7.5 10.5v3M6 12h3M15.5 11.5h.01M17.5 13h.01"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.2 5.3l3.8-1 3.4 14.5-3.8 1z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9.2-8.7C1.3 8 3.3 4.5 6.7 4.5c2 0 3.4 1.1 5.3 3.1 1.9-2 3.3-3.1 5.3-3.1 3.4 0 5.4 3.5 3.9 6.8C19.2 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3.2 3.2 0 0 0 3.7 4.2M16 6h3.5a3.2 3.2 0 0 1-3.7 4.2M12 13v4M8 20.5h8M9.5 17h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-noads" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4h5v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#contenu" aria-label="Iris, haut de la page">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/>
+        <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41" opacity=".4"/>
+        <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72" opacity=".7"/>
+        <circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/>
+        <circle cx="79.85" cy="14.43" r="3.56" fill="#F5C860"/>
+      </svg>
+      <span>IRIS</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#fonctions">Ce qu'elle t'apporte</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#installer">Installer</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="app/">Ouvrir Iris</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <!-- ── Héros ── -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><span class="dot"></span>Bêta gratuite · sans publicité</span>
+        <h1>Découvre les œuvres <em>faites pour toi</em>.</h1>
+        <p class="lead">Films, séries, animés, mangas, jeux vidéo et livres : Iris apprend tes goûts, te propose ce que tu vas
+          aimer, te dit où le regarder en France et te permet d'en parler avec tes amis.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" id="install" data-install href="app/?install=1">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Iris</a>
+          <a class="btn btn-ghost" href="app/">Ouvrir dans le navigateur</a>
+        </div>
+        <p class="note" id="install-note" data-install-note>Android, iPhone, ordinateur : un seul compte, sans passer par un store.</p>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="ph-head">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/><circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="4" opacity=".4"/><circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="4.5" opacity=".7"/><circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/></svg>
+              <b>Explorer</b>
+            </div>
+            <div class="ph-tabs"><span class="on">Tous</span><span>Films</span><span>Séries</span><span>Animés</span></div>
+            <div class="deck">
+              <div class="card back2"></div>
+              <div class="card back1"></div>
+              <div class="card front">
+                <div class="poster"></div>
+                <span class="tag">Film</span>
+                <span class="match">94 % pour toi</span>
+                <div class="info">
+                  <strong>Interstellar</strong>
+                  <small>2014 · Science-fiction · 2 h 49</small>
+                  <span class="why">Parce que tu as aimé Dune</span>
+                </div>
+              </div>
+            </div>
+            <div class="ph-actions">
+              <span><svg class="icon"><use href="#i-x"/></svg></span>
+              <span><svg class="icon"><use href="#i-eye"/></svg></span>
+              <span class="big"><svg class="icon"><use href="#i-heart"/></svg></span>
+            </div>
+            <div class="ph-bar">
+              <svg class="icon"><use href="#i-home"/></svg>
+              <svg class="icon on"><use href="#i-compass"/></svg>
+              <svg class="icon"><use href="#i-trophy"/></svg>
+              <svg class="icon"><use href="#i-users"/></svg>
+              <svg class="icon"><use href="#i-user"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="float f1"><span class="ic"><svg class="icon"><use href="#i-star"/></svg></span><span><b>Iris Picks du jour</b><small>6 œuvres choisies pour toi</small></span></div>
+        <div class="float f2"><span class="ic"><svg class="icon"><use href="#i-play"/></svg></span><span><b>Sur tes plateformes</b><small>Où regarder, en France</small></span></div>
+        <div class="float f3"><span class="ic"><svg class="icon"><use href="#i-eye"/></svg></span><span><b>Tu l'as vu ?</b><small>Arcane · Vu et aimé</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Six univers ── -->
+  <section class="universes">
+    <div class="wrap center reveal">
+      <p class="kicker">Six univers</p>
+      <h2 class="title">Un seul profil de goûts pour tout ce que tu aimes.</h2>
+      <p class="sub">Tes goûts te suivent d'un univers à l'autre, et Iris te signale les adaptations : le livre d'un film, le manga
+        d'un animé.</p>
+    </div>
+    <div class="wrap uni reveal">
+      <div class="u c-movie"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><div><b>Films</b><small>Du film culte à la sortie de la semaine</small></div></div>
+      <div class="u c-tv"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Séries</b><small>À dévorer ou à savourer</small></div></div>
+      <div class="u c-anime"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><div><b>Animés</b><small>Saisons en cours et classiques</small></div></div>
+      <div class="u c-manga"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><div><b>Mangas</b><small>Shōnen, seinen, shōjo…</small></div></div>
+      <div class="u c-jeu"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg><div><b>Jeux</b><small>Consoles, PC et mobile</small></div></div>
+      <div class="u c-livre"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg><div><b>Livres</b><small>Romans, essais, classiques</small></div></div>
+    </div>
+  </section>
+
+  <!-- ── Ce qu'Iris apporte ── -->
+  <section id="fonctions">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Ce qu'Iris t'apporte</p>
+        <h2 class="title">Moins de temps à chercher, plus de temps à aimer.</h2>
+      </div>
+      <div class="bento">
+        <article class="f wide reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+          <h3>Des recommandations qui te ressemblent</h3>
+          <p>Garde ou passe des cartes : chaque réaction affine les suivantes. Le pourcentage affiché, c'est la chance qu'Iris
+            estime que l'œuvre te plaise.</p>
+          <div class="demo minis" aria-hidden="true">
+            <div class="mini c-anime"><em>Animé</em><b>Frieren</b><span>92 %</span></div>
+            <div class="mini c-tv"><em>Série</em><b>Arcane</b><span>95 %</span></div>
+            <div class="mini c-jeu"><em>Jeu</em><b>Hades II</b><span>88 %</span></div>
+            <div class="mini c-livre"><em>Livre</em><b>Projet Dernière Chance</b><span>90 %</span></div>
+          </div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+          <h3>Calibrée en 2 minutes</h3>
+          <p>Dis ce que tu as pensé de quelques œuvres connues : tes cartes s'ajustent tout de suite. Ce que tu préfères éviter,
+            Iris le met de côté, sans t'enfermer.</p>
+          <div class="demo ask" aria-hidden="true">
+            <small class="fine">Tu l'as vu ?</small><br><b>Breaking Bad</b>
+            <div class="row"><span class="on">Vu et aimé</span><span>Vu, pas aimé</span><span>Pas vu</span></div>
+          </div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <h3>Où le regarder, en France</h3>
+          <p>Iris te montre où trouver chaque film, série ou animé, et met en avant ce qui est déjà sur tes plateformes.</p>
+          <div class="demo plats" aria-hidden="true"><span class="home">Netflix · chez toi</span><span>Prime Video</span><span>Disney+</span><span>Crunchyroll</span></div>
+          <p class="fine">Disponibilités : JustWatch.</p>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <h3>Ta sélection du jour</h3>
+          <p>Chaque jour, Iris Picks : six œuvres choisies pour toi, les mêmes sur ton téléphone et ton ordinateur.</p>
+          <div class="demo grid6" aria-hidden="true">
+            <i class="c-movie"></i><i class="c-manga"></i><i class="c-tv"></i>
+            <i class="c-jeu"></i><i class="c-livre"></i><i class="c-anime"></i>
+          </div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3>Tes amis, tes goûts</h3>
+          <p>Suis tes amis, découvre vos goûts en commun, publie tes coups de cœur et commente les leurs.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="faces"><i class="c-movie">L</i><i class="c-tv">S</i><i class="c-manga">M</i><i class="c-jeu">K</i></div>
+            <div class="bar"><span></span></div>
+            <p class="fine">Goûts en commun</p>
+          </div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <h3>Tops et Versus</h3>
+          <p>Classe tes œuvres préférées, départage-les en duel et découvre les classements de la communauté.</p>
+          <div class="demo podium" aria-hidden="true"><span>2</span><span>1</span><span>3</span></div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <h3>Parles-en</h3>
+          <p>Messages privés et salons de discussion, avec photos, vocaux et réactions.</p>
+          <div class="demo bubbles" aria-hidden="true"><span>Tu as fini Frieren ?</span><span class="me">Hier soir. Quelle fin !</span></div>
+        </article>
+        <article class="f reveal">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <h3>Rien ne t'échappe</h3>
+          <p>Iris te prévient quand une œuvre de ta liste sort, et te demande si tu as vu ce que tu avais mis de côté.</p>
+          <div class="demo" aria-hidden="true">
+            <div class="notif"><svg class="icon"><use href="#i-bell"/></svg><span><b>Sortie aujourd'hui</b><small>Une œuvre de ta liste est disponible</small></span></div>
+            <div class="notif"><svg class="icon"><use href="#i-eye"/></svg><span><b>Tu l'as vu ?</b><small>Dis-nous ce que tu en as pensé</small></span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Comment ça marche ── -->
+  <section id="comment">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="kicker">Comment ça marche</p>
+        <h2 class="title">Trois minutes pour démarrer.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Dis ce que tu aimes</h3><p>Choisis tes univers, quelques genres et des œuvres que tu as adorées. Deux minutes, pas plus.</p></div>
+        <div class="step reveal"><h3>Explore tes cartes</h3><p>Garde, passe, ouvre la fiche : bande-annonce, casting, où regarder. Plus tu réagis, plus c'est juste.</p></div>
+        <div class="step reveal"><h3>Partage tes coups de cœur</h3><p>Publie, classe tes préférés et discute avec tes amis : les découvertes sont meilleures à plusieurs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Données ── -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Tes données</p>
+        <h2 class="title">Iris travaille pour toi, pas pour des annonceurs.</h2>
+      </div>
+      <div class="trust">
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-noads"/></svg><b>Gratuite et sans publicité</b><p>Personne ne paie pour apparaître dans tes recommandations.</p></div>
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>Ni revente ni pistage</b><p>Pas d'outil de mesure d'audience, pas de cookie publicitaire.</p></div>
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><b>Hébergée en Europe</b><p>Tes données restent dans l'Union européenne (Allemagne).</p></div>
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><b>Tu gardes la main</b><p>Supprime ton compte et tes données à tout moment, depuis l'app.</p></div>
+      </div>
+      <p class="more reveal">Tout est expliqué dans la <a href="confidentialite/">politique de confidentialité</a>.</p>
+    </div>
+  </section>
+
+  <!-- ── Installer ── -->
+  <section id="installer">
+    <div class="wrap">
+      <div class="install reveal">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41"/>
+          <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72"/>
+          <circle cx="50" cy="50" r="13.93" fill="#E8AA40"/>
+        </svg>
+        <p class="kicker">Installer</p>
+        <h2 class="title">Iris sur ton écran d'accueil, en un geste.</h2>
+        <p class="sub">Pas de store : Iris s'installe depuis ton navigateur et s'ouvre ensuite comme une app, en plein écran, avec
+          les notifications.</p>
+        <div class="devices">
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><b>Android</b><p>Touche « Installer Iris » : Chrome l'ajoute à tes applications.</p></div>
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><b>iPhone et iPad</b><p>Touche « Installer Iris », puis suis les gestes : Partager, « Sur l'écran d'accueil », Ajouter.</p></div>
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><b>Ordinateur</b><p>Dans Chrome ou Edge, Iris s'ouvre dans sa propre fenêtre, à un clic.</p></div>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-gold" data-install href="app/?install=1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Iris</a>
+          <a class="btn btn-ghost" href="app/">Ouvrir dans le navigateur</a>
+        </div>
+        <p class="note" data-install-note>Un seul compte pour Android, iPhone et ordinateur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Questions ── -->
+  <section id="questions">
+    <div class="wrap">
+      <div class="center reveal">
+        <p class="kicker">Questions</p>
+        <h2 class="title">Tu te demandes peut-être…</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Iris est-elle vraiment gratuite ?</summary>
+          <p>Oui. Iris est en version bêta, gratuite et sans publicité, et personne ne paie pour apparaître dans tes recommandations.</p></details>
+        <details><summary>Faut-il créer un compte ?</summary>
+          <p>Oui, avec une adresse e-mail, et il faut avoir 13 ans ou plus. Le même compte fonctionne sur Android et dans le
+            navigateur : tes listes, tes messages et tes notifications sont les mêmes partout.</p></details>
+        <details><summary>Ça marche sur iPhone ?</summary>
+          <p>Oui, dans Safari : ouvre Iris, touche Partager puis « Sur l'écran d'accueil ». Iris s'ouvre ensuite depuis son icône,
+            en plein écran.</p></details>
+        <details><summary>Comment Iris choisit-elle ce qu'elle me propose ?</summary>
+          <p>À partir de ce que tu as dit aimer à l'inscription, puis de tout ce que tu fais : les œuvres gardées ou passées, tes
+            avis, ce que tu as vu, ta liste. Plus tu réagis, plus les propositions te ressemblent.</p></details>
+        <details><summary>Et sans connexion ?</summary>
+          <p>Une fois ouverte au moins une fois, la version web s'ouvre aussi sans réseau et montre ce qu'elle affichait la
+            dernière fois.</p></details>
+        <details><summary>Que faites-vous de mes données ?</summary>
+          <p>Seulement ce qu'il faut pour faire marcher Iris, hébergé dans l'Union européenne. Tout est détaillé dans la
+            <a href="confidentialite/">politique de confidentialité</a>, et tu peux
+            <a href="suppression-compte/">supprimer ton compte</a> à tout moment.</p></details>
+      </div>
+      <p class="more center reveal">Une autre question ? <a href="aide/">Consulte l'aide</a>.</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#contenu" aria-label="Iris, haut de la page">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/>
+            <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41" opacity=".4"/>
+            <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72" opacity=".7"/>
+            <circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/>
+            <circle cx="79.85" cy="14.43" r="3.56" fill="#F5C860"/>
+          </svg>
+          <span>IRIS</span>
+        </a>
+        <p class="tagline">Tes goûts. Tes découvertes. Ton Iris.</p>
+      </div>
+      <ul>
+        <li><a href="app/">Ouvrir Iris</a></li>
+        <li><a href="#installer">Installer</a></li>
+        <li><a href="aide/">Aide</a></li>
+      </ul>
+      <ul>
+        <li><a href="conditions/">Conditions d'utilisation</a></li>
+        <li><a href="confidentialite/">Politique de confidentialité</a></li>
+        <li><a href="suppression-compte/">Supprimer son compte et ses données</a></li>
+      </ul>
+    </div>
+    <p class="credits">Fiches des œuvres : TMDB, AniList, IGDB, Open Library. Disponibilités en France : JustWatch.
+      Iris utilise l'API de TMDB sans être approuvée ni certifiée par TMDB. Polices Fraunces et Inter (SIL Open Font License).<br>
+      © 2026 l'équipe Iris.</p>
+  </div>
+</footer>
 </body>
 </html>
