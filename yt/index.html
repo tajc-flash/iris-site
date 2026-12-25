@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Iris — lecteur vidéo</title>
+<!--
+  Lecteur des bandes-annonces de l'app Iris sur téléphone (audit sécurité C3, 25/12/2026).
+  L'app (react-native-youtube-iframe, propriété baseUrlOverride dans src/components/media/YoutubePlayer.tsx)
+  ouvre cette page dans une WebView avec ?data=<réglages en JSON>, au même format que la page d'origine de la
+  bibliothèque (https://lonelycpp.github.io/react-native-youtube-iframe/iframe_v2.html), qu'elle remplace :
+  - la vidéo vient de www.youtube-nocookie.com (mode « confidentialité renforcée » de YouTube) ;
+  - la page est servie par Iris, plus par le site personnel de l'auteur de la bibliothèque ;
+  - les commandes de l'app (lecture, pause, son) sont comprises sous les deux formes envoyées par la
+    bibliothèque 2.4.1 (mot seul ou JSON {"eventName": …}), sur window ET document (Android) ;
+  - l'identifiant de la vidéo est vérifié ; aucune donnée n'est écrite dans la page (pas d'innerHTML).
+  Rien n'est chargé chez YouTube tant que l'app n'ouvre pas cette page, c'est-à-dire avant un appui sur
+  « Lire » ou si le membre a allumé « Lecture automatique » dans les Réglages.
+-->
+<style>
+  html, body { margin: 0; background: #000; }
+  .container { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; }
+  .video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div class="container"><div class="video" id="player"></div></div>
+<script>
+(function () {
+  'use strict';
+  var send = function (msg) {
+    if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(msg));
+  };
+  var cfg = {};
+  try { cfg = JSON.parse(new URL(window.location.href).searchParams.get('data') || '{}') || {}; } catch (e) { cfg = {}; }
+  var videoId = typeof cfg.videoId_s === 'string' && /^[A-Za-z0-9_-]{11}$/.test(cfg.videoId_s) ? cfg.videoId_s : null;
+  if (!videoId) { send({ eventType: 'playerError', data: 2 }); return; }
+  var num = function (v, d) { var n = Number(v); return isFinite(n) ? n : d; };
+  var str = function (v) { return typeof v === 'string' ? v.replace(/[^A-Za-z0-9_,-]/g, '').slice(0, 200) : undefined; };
+
+  // Zoom de la page : comme la page d'origine
+  var scale = num(cfg.contentScale_s, 1);
+  var meta = 'width=device-width, initial-scale=' + scale + (cfg.allowWebViewZoom ? '' : ', maximum-scale=' + scale);
+  document.querySelector('meta[name=viewport]').setAttribute('content', meta);
+
+  var playerId = 'player' + Date.now();
+  document.getElementById('player').id = playerId;
+  var player = null;
+
+  window.onYouTubeIframeAPIReady = function () {
+    var vars = {
+      playsinline: 1,
+      rel: num(cfg.rel_s, 0),
+      controls: num(cfg.controls_s, 1),
+      fs: num(cfg.preventFullScreen_s, 1),
+      iv_load_policy: num(cfg.iv_load_policy, 3),
+      modestbranding: num(cfg.modestbranding_s, 1),
+      cc_load_policy: num(cfg.showClosedCaptions_s, 0),
+      start: num(cfg.start, 0),
+      loop: num(cfg.loop_s, 0),
+      origin: window.location.origin
+    };
+    if (cfg.end) vars.end = num(cfg.end, undefined);
+    if (str(cfg.playerLang)) vars.hl = str(cfg.playerLang);
+    if (str(cfg.cc_lang_pref_s)) vars.cc_lang_pref = str(cfg.cc_lang_pref_s);
+    if (str(cfg.color)) vars.color = str(cfg.color);
+    if (str(cfg.list)) vars.list = str(cfg.list);
+    if (str(cfg.listType)) vars.listType = str(cfg.listType);
+    if (str(cfg.playlist)) vars.playlist = str(cfg.playlist);
+    player = new YT.Player(playerId, {
+      host: 'https://www.youtube-nocookie.com',
+      width: '1000',
+      height: '1000',
+      videoId: videoId,
+      playerVars: vars,
+      events: {
+        onReady: function () { send({ eventType: 'playerReady' }); },
+        onError: function (e) { send({ eventType: 'playerError', data: e.data }); },
+        onStateChange: function (e) { send({ eventType: 'playerStateChange', data: e.data }); },
+        onPlaybackRateChange: function (e) { send({ eventType: 'playbackRateChange', data: e.data }); },
+        onPlaybackQualityChange: function (e) { send({ eventType: 'playerQualityChange', data: e.data }); }
+      }
+    });
+  };
+
+  var onFullScreen = function () {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+    send({ eventType: 'fullScreenChange', data: Boolean(fs) });
+  };
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'msfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, onFullScreen);
+  });
+
+  // Commandes de l'app : « playVideo » ou {"eventName":"playVideo"} ; les messages de YouTube passent
+  var onCommand = function (e) {
+    var d = e && e.data, name = d;
+    if (typeof d === 'string' && d.charAt(0) === '{') {
+      try { var m = JSON.parse(d); name = m && typeof m.eventName === 'string' ? m.eventName : null; } catch (x) { name = null; }
+    }
+    if (!player || typeof name !== 'string') return;
+    if (name === 'playVideo') player.playVideo();
+    else if (name === 'pauseVideo') player.pauseVideo();
+    else if (name === 'muteVideo') player.mute();
+    else if (name === 'unMuteVideo') player.unMute();
+  };
+  window.addEventListener('message', onCommand);
+  document.addEventListener('message', onCommand);
+
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
+</body>
+</html>
