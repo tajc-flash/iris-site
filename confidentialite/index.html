@@ -73,8 +73,8 @@
     <li><strong>Ton compte</strong> : adresse e-mail et mot de passe (stocké uniquement sous forme chiffrée), prénom.</li>
     <li><strong>Ton âge</strong> : seulement la confirmation que tu as 13 ans ou plus, avec sa date. Nous ne demandons pas ta date de naissance.</li>
     <li><strong>Ton profil</strong> : pseudo, bio, citation, site web et localisation si tu en écris une (texte libre, jamais ta position GPS), photo de profil et de couverture.</li>
-    <li><strong>Tes goûts</strong> : univers, œuvres de référence, genres, ambiances et plateformes choisis à l'inscription ou dans les réglages,
-      et ta <strong>phrase de goûts</strong> si tu en écris une (facultative, modifiable et effaçable à tout moment).</li>
+    <li><strong>Tes goûts</strong> : univers, œuvres de référence, genres (aimés et à éviter), ambiances, thèmes, origines, époques et
+      plateformes choisis à l'inscription ou dans les réglages, et tes réponses au calibrage « Tu l'as vu ? ».</li>
     <li><strong>Tes contenus</strong> : posts, commentaires, avis et notes, classements, votes, messages privés et messages dans les salons,
       messages audio, photos, images et vidéos que tu choisis d'envoyer.</li>
   </ul>
@@ -112,8 +112,8 @@
   <h2>4. Qui voit tes données</h2>
   <ul>
     <li><strong>Les autres membres</strong> voient ce que tu rends public : ton profil, tes posts, avis, classements
-      et, selon tes réglages, ton activité, ta progression, ton profil de goûts, tes J'aime, ta liste et tes œuvres vues. Ta phrase de goûts et
-      tes réglages restent privés.</li>
+      et, selon tes réglages, ton activité, ta progression, ton profil de goûts, tes J'aime, ta liste et tes œuvres vues. Tes réglages restent
+      privés.</li>
     <li><strong>Si ton compte est privé</strong>, les membres que tu n'as pas acceptés ne voient que ta carte : ton nom, ton pseudo et ta
       photo de profil, pour pouvoir te trouver et te demander à te suivre. Le reste de ton profil et tes contenus sont réservés aux abonnés
       que tu acceptes.</li>
@@ -151,7 +151,9 @@
     <li><strong>Sources d'informations sur les œuvres</strong> : TMDB (films et séries), AniList (animés et mangas), IGDB (jeux), Open Library
       et Google Books (livres), Wikipédia et Wikidata, Google Traduction (traduction de résumés d'animés). Quand l'application les
       interroge, elles reçoivent l'adresse IP de ton appareil et la recherche ou l'œuvre demandée, mais aucune donnée de ton compte. Les
-      disponibilités sur les plateformes de streaming viennent de JustWatch, par TMDB.</li>
+      disponibilités sur les plateformes de streaming viennent de JustWatch, par TMDB. La page d'accueil de ce site affiche des
+      affiches d'œuvres chargées directement depuis TMDB, AniList, IGDB et Open Library : ces services reçoivent alors l'adresse IP
+      de ton appareil (sans cookie ni donnée de compte).</li>
   </ul>
   <p>Pour les transferts de données hors de l'Union européenne, nos prestataires s'appuient sur le cadre de protection des données
     UE–États-Unis (Data Privacy Framework) ou sur les clauses contractuelles types de la Commission européenne.</p>
@@ -160,13 +162,15 @@
   <h2>6. Combien de temps nous les gardons</h2>
   <ul>
     <li>Ton compte, ton profil, tes listes, tes contenus et tes messages : tant que ton compte existe. Tu peux à tout moment modifier ou
-      effacer ta phrase de goûts, tes posts, tes messages et tes réglages.</li>
+      effacer tes goûts, tes posts, tes messages et tes réglages.</li>
     <li>Les traces de ton utilisation sont effacées automatiquement chaque nuit : tes réactions et signaux d'intérêt servant aux
       recommandations, les vues de posts et de classements au bout de <strong>12 mois</strong> ; les notifications au bout de
       <strong>6 mois</strong> une fois lues, de <strong>12 mois</strong> sinon. Les photos et messages audio que plus aucun message ne
       cite (salon supprimé, message supprimé) et la photo d'un salon supprimé sont effacés dans les deux jours.</li>
-    <li>Les connexions à ton compte (adresse IP, type d'appareil) sont gardées tant que tu restes connecté sur l'appareil concerné ; la
-      déconnexion les efface.</li>
+    <li>Les connexions à ton compte (adresse IP, type d'appareil) sont gardées tant que tu restes connecté sur l'appareil concerné : la
+      déconnexion les efface, et une connexion inutilisée depuis <strong>90 jours</strong> est fermée et vidée automatiquement (il
+      faudra alors te reconnecter sur cet appareil). Un compte dont l'inscription n'a jamais abouti (sans profil Iris) est supprimé au
+      bout de <strong>30 jours</strong>.</li>
     <li>Quand tu supprimes ton compte, tes données sont supprimées immédiatement
       (<a href="../suppression-compte/">détail de ce qui est supprimé et conservé</a>). Des copies techniques peuvent subsister quelques
       semaines dans les journaux et sauvegardes de notre hébergeur avant d'être effacées automatiquement.</li>
@@ -175,7 +179,7 @@
 
   <h2>7. Tes droits</h2>
   <p>Tu peux accéder à tes données, les corriger, les effacer, en demander une copie, t'opposer à un traitement ou demander sa limitation.
-    La plupart se font directement dans l'application (profil, réglages, phrase de goûts, suppression du compte). Pour obtenir une copie
+    La plupart se font directement dans l'application (profil, goûts, réglages, suppression du compte). Pour obtenir une copie
     de tes données : Paramètres &gt; Tes données &gt; « Télécharger mes données » (un fichier JSON avec ton compte, tes connexions, ton
     profil, tes listes, tes contenus, les messages que tu as envoyés, tes notifications et les données servant à tes recommandations).
     Pour le reste, écris à
@@ -202,11 +206,12 @@
     <h2>In English</h2>
     <ul>
       <li><strong>Iris</strong> (Android, <code>com.tajc.irisapp</code>, and the <a href="../app/">web version</a>), published by the Iris team, collects your account (email, password stored hashed, first name),
-        confirmation that you are 13 or older, your profile, your tastes (including an optional "taste sentence"), your content (posts, reviews,
+        confirmation that you are 13 or older, your profile, your tastes (including genres to avoid and your answers to the "Have you seen it?" calibration), your content (posts, reviews,
         rankings, private and group messages, audio, images, videos) and your reactions to works, to run the app and recommend works to you.</li>
       <li>No ads, no data sales, no analytics or tracking tools. Data is stored in the EU (Supabase, Frankfurt, Germany); server functions
         run in the Supabase data centre closest to the caller.</li>
-      <li>We also keep, for each sign-in, your IP address and device type (until you sign out on that device), your last activity time
+      <li>We also keep, for each sign-in, your IP address and device type (until you sign out on that device, or after 90 days without use,
+        when the sign-in is closed and emptied automatically; an account whose sign-up was never completed is deleted after 30 days), your last activity time
         (only our servers can read it; your online status is shown only to people you have a private conversation with, and you can
         hide it in Settings &gt; Privacy, which also hides theirs from you) and taste-similarity scores used to suggest profiles.</li>
       <li>Notifications go through Expo and Google Firebase Cloud Messaging (phones) or, if you turn them on, your browser's push service
@@ -214,7 +219,8 @@
         which sees your IP address but no account data. Your session, display settings and copies of recent screens stay on your device
         (browser local storage), with no advertising or analytics cookies. Information sources (TMDB, AniList, IGDB, Open Library,
         Google Books, Wikipedia, Wikidata, Google Translate) receive your device's IP address and the requested work, never your account
-        data.</li>
+        data. The posters on this website's home page are loaded directly from TMDB, AniList, IGDB and Open Library, which see your IP
+        address (no cookies, no account data).</li>
       <li>Trailers come from YouTube (Google, USA): nothing is loaded from YouTube until you tap "Play", unless you turn on trailer
         autoplay in Settings &gt; Videos (off by default). Videos use YouTube's privacy-enhanced mode (youtube-nocookie.com), but YouTube
         then sees your IP address and may store its own trackers. Transfers outside the EU rely on the EU-US Data Privacy Framework or
@@ -232,7 +238,7 @@
   </section>
 
   <hr>
-  <footer>Dernière mise à jour : 25 décembre 2026 · <a href="../">Iris</a> · <a href="../conditions/">Conditions d'utilisation</a> · <a href="../aide/">Aide</a></footer>
+  <footer>Dernière mise à jour : 26 décembre 2026 · <a href="../">Iris</a> · <a href="../conditions/">Conditions d'utilisation</a> · <a href="../aide/">Aide</a></footer>
 </main>
 </body>
 </html>
