@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: data: https://dfqqfhclvmnlqbdycajr.supabase.co; connect-src 'self' blob: data: https://dfqqfhclvmnlqbdycajr.supabase.co wss://dfqqfhclvmnlqbdycajr.supabase.co https://api.themoviedb.org https://graphql.anilist.co https://openlibrary.org https://covers.openlibrary.org https://www.googleapis.com https://translate.googleapis.com https://en.wikipedia.org https://wikimedia.org https://query.wikidata.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: data: https://dfqqfhclvmnlqbdycajr.supabase.co; connect-src 'self' blob: data: https://dfqqfhclvmnlqbdycajr.supabase.co wss://dfqqfhclvmnlqbdycajr.supabase.co https://graphql.anilist.co https://openlibrary.org https://covers.openlibrary.org https://www.googleapis.com https://translate.googleapis.com https://en.wikipedia.org https://wikimedia.org https://query.wikidata.org; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0A0A0F" />
@@ -64,12 +64,50 @@
         left: var(--iris-col-left, 0px) !important;
         width: var(--iris-col-width, 100%) !important;
       }
+      /* Écran de chargement (26/12/2026, essai P0-12) : affiché pendant le téléchargement du code (sinon écran
+         noir, jusqu'à 10 s en 3G à la première visite). React le remplace au démarrage de l'app (contenu de
+         #root). Symbole : géométrie de src/components/brand/irisGeometry.ts, couleurs du thème sombre. */
+      #iris-boot {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0f;
+      }
+      #iris-boot svg {
+        width: 96px;
+        height: 96px;
+      }
+      #iris-boot .dot {
+        transform-origin: 50px 50px;
+        animation: iris-orbit 1.6s linear infinite;
+      }
+      @keyframes iris-orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #iris-boot .dot {
+          animation: none;
+        }
+      }
     </style>
   <link rel="icon" href="/app/favicon.ico" /></head>
 
   <body>
     <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
-    <div id="root"></div>
-  <script src="/app/_expo/static/js/web/AppEntry-90af385eb5d066468f7dfb281e236824.js" defer></script>
+    <div id="root"><div id="iris-boot" role="progressbar" aria-label="Chargement d'Iris"><svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="iris-boot-glow"><stop offset="0" stop-color="#E8AA40" stop-opacity="0.47" /><stop offset="1" stop-color="#E8AA40" stop-opacity="0" /></radialGradient>
+        <linearGradient id="iris-boot-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C860" /><stop offset="1" stop-color="#E8AA40" /></linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="27.09" fill="url(#iris-boot-glow)" />
+      <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-opacity="0.4" stroke-width="3.41" />
+      <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-opacity="0.7" stroke-width="3.72" />
+      <circle cx="50" cy="50" r="13.93" fill="url(#iris-boot-core)" />
+      <circle class="dot" cx="79.85" cy="14.42" r="3.56" fill="#F5C860" />
+    </svg></div></div>
+  <script src="/app/_expo/static/js/web/AppEntry-3dd727ace77e13a90028ed7ad27b1fea.js" defer></script>
 </body>
 </html>
