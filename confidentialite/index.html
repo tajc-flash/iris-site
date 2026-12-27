@@ -57,6 +57,8 @@
       <li>Les traces de ton utilisation sont effacées automatiquement au bout de <strong>12 mois</strong> au plus
         (6 mois pour les notifications lues).</li>
       <li>Les bandes-annonces viennent de YouTube : rien n'est chargé depuis YouTube avant que tu touches « Lire ».</li>
+      <li>Tu peux <strong>essayer Iris sans compte</strong> : ni adresse e-mail, ni nom, ni mot de passe. Un essai sans visite
+        pendant <strong>30 jours</strong> est effacé avec toutes ses données.</li>
       <li>Iris est réservé aux personnes de <strong>13 ans ou plus</strong>.</li>
       <li>Tu peux télécharger une copie de tes données, et supprimer ton compte et toutes tes données à tout moment, depuis
         l'application.</li>
@@ -70,11 +72,16 @@
   <h2>2. Les données que nous collectons</h2>
   <h3>Ce que tu nous donnes</h3>
   <ul>
-    <li><strong>Ton compte</strong> : adresse e-mail et mot de passe (stocké uniquement sous forme chiffrée), prénom.</li>
+    <li><strong>Ton compte</strong> : adresse e-mail et mot de passe (stocké uniquement sous forme chiffrée), prénom (facultatif). Si tu
+      choisis « Continuer avec Google », Google nous transmet ton adresse e-mail, ton nom et le lien de ta photo de profil Google
+      (qu'Iris n'utilise pas) ; Iris ne reçoit jamais ton mot de passe Google.</li>
     <li><strong>Ton âge</strong> : seulement la confirmation que tu as 13 ans ou plus, avec sa date. Nous ne demandons pas ta date de naissance.</li>
     <li><strong>Ton profil</strong> : pseudo, bio, citation, site web et localisation si tu en écris une (texte libre, jamais ta position GPS), photo de profil et de couverture.</li>
     <li><strong>Tes goûts</strong> : univers, œuvres de référence, genres (aimés et à éviter), ambiances, thèmes, origines, époques et
       plateformes choisis à l'inscription ou dans les réglages, et tes réponses au calibrage « Tu l'as vu ? ».</li>
+    <li><strong>Ton pays</strong> : le pays dont Iris te montre les disponibilités (où regarder, plateformes, classification d'âge).
+      Iris le déduit une seule fois du fuseau horaire et de la langue de ton appareil (jamais de ta position GPS), et tu peux le
+      changer à tout moment dans Réglages, « Pays ».</li>
     <li><strong>Tes contenus</strong> : posts, commentaires, avis et notes, classements, votes, messages privés et messages dans les salons,
       messages audio, photos, images et vidéos que tu choisis d'envoyer.</li>
   </ul>
@@ -90,6 +97,12 @@
       ou modèle de téléphone) ; identifiant de notification de ton téléphone ou abonnement aux notifications de ton navigateur
       (seulement si tu les actives) ; date de ta dernière connexion et heure de ta dernière activité ; réglages de l'application.</li>
   </ul>
+  <h3>Si tu essaies Iris sans compte</h3>
+  <p>L'essai ne demande ni adresse e-mail, ni nom, ni mot de passe : il est rattaché à un identifiant anonyme gardé par ton navigateur
+    ou ton téléphone. Il enregistre seulement la confirmation de ton âge, tes goûts, tes réactions aux œuvres et ta liste, et, comme
+    toute connexion, l'adresse IP et le type d'appareil. Un essai ne voit pas les autres membres et personne ne le voit : il ne peut rien
+    publier, ni écrire à quelqu'un, ni recevoir de notification sur ton téléphone ou ton navigateur. Si tu crées ton compte, tout ce que tu as fait pendant l'essai y est
+    gardé. Si tu vides ton navigateur ou changes d'appareil avant, l'essai est perdu.</p>
   <h3>Ce qui reste dans ton appareil</h3>
   <p>Sur ton téléphone comme dans ton navigateur (version web, stockage local du navigateur), Iris garde ta session de connexion, tes
     réglages d'affichage (thème, langue), les guides déjà vus et une copie des derniers écrans affichés, pour s'ouvrir plus vite et sans
@@ -140,6 +153,8 @@
     <li><strong>Le service de notifications de ton navigateur</strong> (Google pour Chrome, Mozilla pour Firefox, Microsoft pour Edge,
       Apple pour Safari), si tu actives les notifications de la version web : il reçoit l'adresse de ton abonnement et la notification
       <strong>chiffrée</strong>, qu'il ne peut pas lire (norme Web Push).</li>
+    <li><strong>Google</strong>, États-Unis, si tu choisis « Continuer avec Google » : Google confirme ton identité et nous transmet ton
+      adresse e-mail, ton nom et le lien de ta photo de profil Google ; Google sait alors que tu utilises Iris.</li>
     <li><strong>GitHub (GitHub Pages)</strong>, États-Unis : hébergement de ce site, de la version web d'Iris et de la page du lecteur de
       bandes-annonces de l'application. Quand tu les ouvres, GitHub reçoit l'adresse IP de ton appareil (journaux techniques), mais aucune
       donnée de ton compte : la version web parle directement à nos serveurs en Europe.</li>
@@ -171,6 +186,9 @@
       déconnexion les efface, et une connexion inutilisée depuis <strong>90 jours</strong> est fermée et vidée automatiquement (il
       faudra alors te reconnecter sur cet appareil). Un compte dont l'inscription n'a jamais abouti (sans profil Iris) est supprimé au
       bout de <strong>30 jours</strong>.</li>
+    <li>Un <strong>essai sans compte</strong> est supprimé avec toutes ses données <strong>30 jours</strong> après ta dernière visite.
+      Paramètres &gt; « Quitter l'essai » le supprime tout de suite. Le nombre d'essais commencés, transformés en compte et terminés
+      chaque jour est gardé, sans rien qui permette de te retrouver.</li>
     <li>Quand tu supprimes ton compte, tes données sont supprimées immédiatement
       (<a href="../suppression-compte/">détail de ce qui est supprimé et conservé</a>). Des copies techniques peuvent subsister quelques
       semaines dans les journaux et sauvegardes de notre hébergeur avant d'être effacées automatiquement.</li>
@@ -188,7 +206,8 @@
     (en France, la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>).</p>
 
   <h2>8. Âge minimum</h2>
-  <p>Iris est réservé aux personnes de 13 ans ou plus : chaque nouveau compte le confirme à l'inscription, et les comptes créés avant
+  <p>Iris est réservé aux personnes de 13 ans ou plus : chaque nouveau compte le confirme à l'inscription (et chaque essai sans compte, avant
+    de commencer), et les comptes créés avant
     cette question le confirment à leur prochaine ouverture de l'application. Une personne qui indique avoir moins de 13 ans peut
     supprimer son compte tout de suite. Si nous apprenons qu'un compte appartient à une personne plus jeune, nous le supprimons.</p>
 
@@ -205,9 +224,13 @@
   <section lang="en">
     <h2>In English</h2>
     <ul>
-      <li><strong>Iris</strong> (Android, <code>com.tajc.irisapp</code>, and the <a href="../app/">web version</a>), published by the Iris team, collects your account (email, password stored hashed, first name),
+      <li><strong>Iris</strong> (Android, <code>com.tajc.irisapp</code>, and the <a href="../app/">web version</a>), published by the Iris team, collects your account (email, password stored hashed, optional first name; with "Continue with Google", Google sends us your email address, name and Google profile photo link, which Iris does not use, never your Google password),
         confirmation that you are 13 or older, your profile, your tastes (including genres to avoid and your answers to the "Have you seen it?" calibration), your content (posts, reviews,
         rankings, private and group messages, audio, images, videos) and your reactions to works, to run the app and recommend works to you.</li>
+      <li>You can try Iris without an account (no email, name or password): the trial keeps your age confirmation, tastes, reactions
+        and list under an anonymous identifier, plus the IP address and device type of the sign-in, sees no other member and is seen by no
+        one. It is kept in your account if you create one, and deleted with all its data 30 days after your last visit (or at once with
+        Settings &gt; "Leave the trial"). Daily counts of trials started, converted and ended are kept, with nothing that identifies you.</li>
       <li>No ads, no data sales, no analytics or tracking tools. Data is stored in the EU (Supabase, Frankfurt, Germany); server functions
         run in the Supabase data centre closest to the caller.</li>
       <li>We also keep, for each sign-in, your IP address and device type (until you sign out on that device, or after 90 days without use,
