@@ -5,8 +5,8 @@
 //    ouverture du bon écran au clic (src/web/setup.web.ts).
 // VERSION et PRECACHE sont remplis à la construction (scripts/web/finish_build.js) ; tels quels ici
 // (développement), rien n'est gardé.
-const VERSION = 'ababb705d682c3f1';
-const PRECACHE = ["index.html","manifest.webmanifest","icon-192.png","badge-96.png","_expo/static/js/web/AppEntry-ababb705d682c3f13d89bff31ec28b86.js","assets/assets/fonts/web/Fraunces_600SemiBold.bc09824941d0e69fcc01416c35c2512d.ttf","assets/assets/fonts/web/Fraunces_700Bold.e90c58aeee7a46b5fd0b4b869948f572.ttf","assets/assets/fonts/web/Inter_400Regular.f5cbf57fa0d61dfef78808b64309e46e.ttf","assets/assets/fonts/web/Inter_500Medium.67cb295f3d986ae3dfba6b564b0c6e5c.ttf","assets/assets/fonts/web/Inter_600SemiBold.05d3c21b797788595502f45e5a5591ca.ttf","assets/assets/fonts/web/Inter_700Bold.c0e8f1f40c9cdec5a61c1b40bcc84cca.ttf","assets/assets/fonts/web/Ionicons.7384959f71ddf2b8049d3bc4762bfa62.ttf"];
+const VERSION = '0dafa2f09f488f91';
+const PRECACHE = ["index.html","manifest.webmanifest","icon-192.png","badge-96.png","_expo/static/js/web/AppEntry-0dafa2f09f488f918f834675e87ae00b.js","assets/assets/fonts/web/Fraunces_600SemiBold.bc09824941d0e69fcc01416c35c2512d.ttf","assets/assets/fonts/web/Fraunces_700Bold.e90c58aeee7a46b5fd0b4b869948f572.ttf","assets/assets/fonts/web/Inter_400Regular.f5cbf57fa0d61dfef78808b64309e46e.ttf","assets/assets/fonts/web/Inter_500Medium.67cb295f3d986ae3dfba6b564b0c6e5c.ttf","assets/assets/fonts/web/Inter_600SemiBold.05d3c21b797788595502f45e5a5591ca.ttf","assets/assets/fonts/web/Inter_700Bold.c0e8f1f40c9cdec5a61c1b40bcc84cca.ttf","assets/assets/fonts/web/Ionicons.7384959f71ddf2b8049d3bc4762bfa62.ttf"];
 const CACHE = 'iris-' + VERSION;
 const SCOPE = self.registration.scope; // https://moniris.app/app/
 const PAGE = new URL('index.html', SCOPE).href;
