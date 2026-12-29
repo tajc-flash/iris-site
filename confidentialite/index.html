@@ -52,7 +52,8 @@
     <h2>En bref</h2>
     <ul>
       <li>Iris sert à découvrir des films, séries, animés, mangas, jeux et livres, à les partager et à en discuter.</li>
-      <li>Pas de publicité, pas de revente de données, pas d'outil de mesure d'audience ni de pistage, pas de cookie publicitaire.</li>
+      <li>Pas de publicité, pas de revente de données, pas de pistage ni d'outil de mesure d'audience d'une autre entreprise, pas de cookie
+        publicitaire. Seuls des totaux par jour, sans rien qui te concerne, comptent les visites venues d'un lien partagé dans une communauté.</li>
       <li>Tes données sont hébergées dans l'Union européenne (Allemagne).</li>
       <li>Les traces de ton utilisation sont effacées automatiquement au bout de <strong>12 mois</strong> au plus
         (6 mois pour les notifications lues).</li>
@@ -115,7 +116,11 @@
   <p>Sur ton téléphone comme dans ton navigateur (version web, stockage local du navigateur), Iris garde ta session de connexion, tes
     réglages d'affichage (thème, langue), les guides déjà vus et une copie des derniers écrans affichés, pour s'ouvrir plus vite et sans
     réseau. Ces copies ne quittent pas ton appareil et sont effacées à la déconnexion. La version web n'utilise aucun cookie publicitaire ni
-    de mesure d'audience.</p>
+    d'outil de mesure d'audience d'une autre entreprise.</p>
+  <p>Si tu arrives par un lien partagé dans une communauté (adresse qui contient « ?via= »), le nom de cette communauté reste dans l'onglet
+    le temps de ta visite (stockage de session du navigateur, effacé à la fermeture de l'onglet). Iris ajoute alors 1 aux totaux du jour pour
+    ce lien : arrivées dans l'app, essais ouverts, comptes créés pendant la visite. Ces totaux ne contiennent ni ton nom, ni ton adresse IP,
+    ni aucun identifiant de ton compte ou de ton appareil.</p>
   <p>Iris n'accède à tes photos que lorsque tu choisis toi-même une image, et à ton micro que lorsque tu enregistres un message audio.
     Iris n'utilise pas l'appareil photo, ne lit pas tes contacts et ne collecte pas ta position. Dans un navigateur, c'est lui qui te demande
     ces autorisations.</p>
@@ -127,6 +132,8 @@
       Nous mesurons aussi, en statistiques globales et anonymes, si les recommandations plaisent, pour les améliorer.</li>
     <li><strong>Améliorer Iris</strong> : les réponses au questionnaire ne sont lues que sans ton nom, en totaux, et les réponses libres
       regroupées par semaine, pour choisir ce que nous améliorons en premier.</li>
+    <li><strong>Savoir quelles communautés nous font connaître</strong> : totaux par jour des arrivées, essais et comptes venus d'un
+      lien partagé, sans aucun identifiant.</li>
     <li><strong>T'envoyer des notifications</strong> (nouveaux abonnés, réponses, messages, rappels) : seulement si tu les autorises sur ton téléphone ou dans ton navigateur ; tu les règles dans Paramètres.</li>
     <li><strong>Assurer la sécurité et la modération</strong> : protéger ton compte (connexions et appareils), traiter les signalements,
       prévenir les abus.</li>
@@ -209,7 +216,8 @@
     <li>Quand tu supprimes ton compte, tes données sont supprimées immédiatement
       (<a href="../suppression-compte/">détail de ce qui est supprimé et conservé</a>). Des copies techniques peuvent subsister quelques
       semaines dans les journaux et sauvegardes de notre hébergeur avant d'être effacées automatiquement.</li>
-    <li>Les statistiques globales sur les recommandations sont anonymes et ne permettent pas de te retrouver.</li>
+    <li>Les statistiques globales sur les recommandations, et les totaux par jour des visites venues d'un lien de communauté, sont
+      anonymes et ne permettent pas de te retrouver.</li>
   </ul>
 
   <h2>7. Tes droits</h2>
@@ -256,7 +264,8 @@
       <li>The one-time in-app survey ("If Iris disappeared tomorrow…", asked after two weeks of use): your answer, your optional answers
         to two open questions (what you miss most, who you would recommend Iris to) and their dates, or that you postponed it. Read only
         without your name (totals, and open answers grouped by week) to decide what to improve first; kept while your account exists.</li>
-      <li>No ads, no data sales, no analytics or tracking tools. Data is stored in the EU (Supabase, Frankfurt, Germany); server functions
+      <li>No ads, no data sales, no third-party analytics or tracking tools (only daily totals, with no identifier, of visits that came
+        through a link shared in a community). Data is stored in the EU (Supabase, Frankfurt, Germany); server functions
         run in the Supabase data centre closest to the caller.</li>
       <li>We also keep, for each sign-in, your IP address and device type (until you sign out on that device, or after 90 days without use,
         when the sign-in is closed and emptied automatically; an account whose sign-up was never completed is deleted after 30 days), your last activity time
@@ -267,7 +276,9 @@
       <li>Notifications go through Expo and Google Firebase Cloud Messaging (phones) or, if you turn them on, your browser's push service
         (encrypted, unreadable by it). The website, the web version and the app's trailer player page are hosted by GitHub Pages (USA),
         which sees your IP address but no account data. Your session, display settings and copies of recent screens stay on your device
-        (browser local storage), with no advertising or analytics cookies. Information sources (TMDB, AniList, IGDB, Open Library,
+        (browser local storage), with no advertising or analytics cookies. If you arrive through a link shared in a community (address
+        with “?via=”), the community name stays in the open tab for the visit (session storage) and Iris adds 1 to that link's daily
+        totals of arrivals, trials and accounts created, with no name, IP address or identifier. Information sources (TMDB, AniList, IGDB, Open Library,
         Google Books, Wikipedia, Wikidata, Google Translate) receive your device's IP address and the requested work, never your account
         data. The posters on this website's home page are loaded directly from TMDB, AniList, IGDB and Open Library, which see your IP
         address (no cookies, no account data).</li>
