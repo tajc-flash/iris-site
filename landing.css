@@ -112,10 +112,15 @@ p { margin: 0; }
 .info small { display: block; color: var(--text2); font-size: 11.5px; margin-top: 4px; }
 .info .why { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 11px; color: var(--gold2);
   padding: 4px 8px; border-radius: 8px; background: rgba(232, 170, 64, .12); }
-.ph-actions { display: flex; justify-content: center; gap: 18px; padding: 14px 0 10px; }
-.ph-actions span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line2); }
-.ph-actions span.big { width: 56px; height: 56px; background: rgba(232, 170, 64, .14); border-color: rgba(232, 170, 64, .5); color: var(--gold); }
-.ph-actions span:first-child { color: #E05070; }
+/* Mêmes boutons que l'Explorer de l'app : Passer, Détails, Ma liste (30/12/2026) */
+.ph-actions { display: flex; justify-content: center; align-items: flex-end; gap: 18px; padding: 10px 0 8px; }
+.ph-actions .act { display: grid; justify-items: center; gap: 4px; }
+.ph-actions small { font-size: 10px; line-height: 1; font-weight: 600; color: var(--text2); }
+.ph-actions span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line2); color: var(--text); }
+.ph-actions span.mid { width: 36px; height: 36px; margin-bottom: 5px; }
+.ph-actions span.mid .icon { stroke-width: 2.6; }
+.ph-actions span.big { width: 52px; height: 52px; background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.ph-actions span.big .icon { fill: currentColor; }
 .ph-actions .icon { width: 22px; height: 22px; }
 .ph-bar { display: flex; justify-content: space-around; padding: 9px 8px 16px; border-top: 1px solid var(--line); color: var(--muted); }
 .ph-bar .icon { width: 20px; height: 20px; }
@@ -330,7 +335,7 @@ details a { color: var(--gold2); }
 /* Pied de page */
 footer { border-top: 1px solid var(--line); padding: 56px 0 40px; margin-top: 40px; }
 .foot { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
-.foot .tagline { color: var(--muted); margin-top: 12px; font-family: var(--serif); }
+.foot .tagline { color: var(--muted); margin: 0; font-family: var(--serif); font-size: 1.15rem; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
 .foot ul a { color: var(--text2); text-decoration: none; }
 .foot ul a:hover { color: var(--gold2); }
