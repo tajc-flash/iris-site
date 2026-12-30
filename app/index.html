@@ -6,28 +6,28 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0A0A0F" />
-    <meta name="description" content="Iris : découvre les films, séries, animés, mangas, jeux et livres faits pour toi, partage-les et parles-en." />
-    <title>Iris</title>
+    <meta name="description" content="Sukio : découvre les films, séries, animés, mangas, jeux et livres faits pour toi, partage-les et parles-en." />
+    <title>Sukio</title>
     <!-- Installation (écran d'accueil, application de bureau) et notifications : manifest + service worker (sw.js) -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Iris" />
+    <meta name="apple-mobile-web-app-title" content="Sukio" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <!-- Aperçu des liens partagés (WhatsApp, Messenger, Discord, X…). Adresses complètes : les robots ne
          lisent pas le JavaScript, l'aperçu est le même pour tous les liens de l'app (#/film/…). -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Iris" />
+    <meta property="og:site_name" content="Sukio" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Iris" />
+    <meta property="og:title" content="Sukio" />
     <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres faits pour toi : découvre, partage, parles-en avec tes amis." />
     <meta property="og:url" content="https://moniris.app/app/" />
     <meta property="og:image" content="https://moniris.app/app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Logo d'Iris : films, séries, animés, mangas, jeux et livres faits pour toi" />
+    <meta property="og:image:alt" content="Logo de Sukio, le chat détective : films, séries, animés, mangas, jeux et livres faits pour toi" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Version web d'Iris (24/12/2026). Réglages de react-native-web (https://necolas.github.io/react-native-web/docs/setup/#root-element)
+    <!-- Version web de Sukio (24/12/2026 ; nommée Iris jusqu'au 30/12/2026). Réglages de react-native-web (https://necolas.github.io/react-native-web/docs/setup/#root-element)
          + format téléphone : colonne de 600 px au plus (même largeur que celle déclarée dans src/web/setup.web.ts). -->
     <style id="expo-reset">
       html,
@@ -66,7 +66,8 @@
       }
       /* Écran de chargement (26/12/2026, essai P0-12) : affiché pendant le téléchargement du code (sinon écran
          noir, jusqu'à 10 s en 3G à la première visite). React le remplace au démarrage de l'app (contenu de
-         #root). Symbole : géométrie de src/components/brand/irisGeometry.ts, couleurs du thème sombre. */
+         #root). Symbole : le chat détective (D17, 30/12/2026), tracés de src/components/brand/sukioGeometry.ts
+         (carré resserré), couleurs du thème sombre ; le cœur de la loupe bat pendant le chargement. */
       #iris-boot {
         flex: 1;
         display: flex;
@@ -78,17 +79,26 @@
         width: 96px;
         height: 96px;
       }
-      #iris-boot .dot {
-        transform-origin: 50px 50px;
-        animation: iris-orbit 1.6s linear infinite;
+      #iris-boot .heart {
+        transform-origin: 62px 54.6px;
+        animation: iris-beat 1.4s ease-in-out infinite;
       }
-      @keyframes iris-orbit {
-        to {
-          transform: rotate(360deg);
+      @keyframes iris-beat {
+        0%, 60%, 100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.3);
+        }
+        30% {
+          transform: scale(1);
+        }
+        42% {
+          transform: scale(1.18);
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #iris-boot .dot {
+        #iris-boot .heart {
           animation: none;
         }
       }
@@ -96,18 +106,25 @@
   <link rel="icon" href="/app/favicon.ico" /></head>
 
   <body>
-    <noscript>Iris a besoin de JavaScript pour fonctionner.</noscript>
-    <div id="root"><div id="iris-boot" role="progressbar" aria-label="Chargement d'Iris"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <noscript>Sukio a besoin de JavaScript pour fonctionner.</noscript>
+    <div id="root"><div id="iris-boot" role="progressbar" aria-label="Chargement de Sukio"><svg viewBox="12 9.5 76 76" aria-hidden="true">
       <defs>
-        <radialGradient id="iris-boot-glow"><stop offset="0" stop-color="#E8AA40" stop-opacity="0.47" /><stop offset="1" stop-color="#E8AA40" stop-opacity="0" /></radialGradient>
-        <linearGradient id="iris-boot-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C860" /><stop offset="1" stop-color="#E8AA40" /></linearGradient>
+        <radialGradient id="iris-boot-glow" cx="50" cy="52" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8AA40" stop-opacity="0.42" /><stop offset="1" stop-color="#E8AA40" stop-opacity="0" /></radialGradient>
+        <linearGradient id="iris-boot-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D682" /><stop offset="0.55" stop-color="#E8AA40" /><stop offset="1" stop-color="#C9862A" /></linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="27.09" fill="url(#iris-boot-glow)" />
-      <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-opacity="0.4" stroke-width="3.41" />
-      <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-opacity="0.7" stroke-width="3.72" />
-      <circle cx="50" cy="50" r="13.93" fill="url(#iris-boot-core)" />
-      <circle class="dot" cx="79.85" cy="14.42" r="3.56" fill="#F5C860" />
+      <circle cx="50" cy="52" r="36" fill="url(#iris-boot-glow)" />
+      <path d="M18 60 C18 47 20 38 23 31 L26 15 Q27 11 31 13 L44 26 C47.5 25.3 52.5 25.3 56 26 L69 13 Q73 11 74 15 L77 31 C80 38 82 47 82 60 C82 75 68 84 50 84 C32 84 18 75 18 60 Z" fill="url(#iris-boot-head)" />
+      <path d="M28.5 30 L29.6 20.5 L37 27.2 Z M71.5 30 L70.4 20.5 L63 27.2 Z" fill="#D3912F" stroke="#D3912F" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="62" cy="54" r="10.5" fill="#FBE3A6" />
+      <path class="heart" d="M62 60.6 C62 60.6 55.76 56.76 55.76 52.44 C55.76 50.04 57.44 48.6 59.36 48.6 C60.68 48.6 61.64 49.44 62 50.28 C62.36 49.44 63.32 48.6 64.64 48.6 C66.56 48.6 68.24 50.04 68.24 52.44 C68.24 56.76 62 60.6 62 60.6 Z" fill="#2A0F18" />
+      <path d="M55.2 49.6 Q56.6 46.6 59.6 45.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round" />
+      <g fill="none" stroke="#2A0F18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M28.5 56 Q34.5 47.5 40.5 56" stroke-width="4.6" />
+        <circle cx="62" cy="54" r="12.5" stroke-width="4.6" />
+        <path d="M71 63 L77.5 69.5" stroke-width="6.8" />
+        <path d="M42.5 69.5 Q48 72.5 53.2 67.2" stroke-width="4" />
+      </g>
     </svg></div></div>
-  <script src="/app/_expo/static/js/web/AppEntry-f1dfa9fcad5de1153e9e43d5425ffd35.js" defer></script>
+  <script src="/app/_expo/static/js/web/AppEntry-58319e1799d500acb4d54b60fadb5f19.js" defer></script>
 </body>
 </html>
