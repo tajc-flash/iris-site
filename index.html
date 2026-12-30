@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Iris : films, séries, animés, mangas, jeux et livres faits pour toi</title>
-  <meta name="description" content="Iris te dit quoi regarder, lire et jouer ensuite : films, séries, animés, mangas, jeux et livres d'après tes goûts, et où les trouver. Gratuite, sans publicité, à essayer sans compte.">
+  <title>Sukio : films, séries, animés, mangas, jeux et livres faits pour toi</title>
+  <meta name="description" content="Sukio te dit quoi regarder, lire et jouer ensuite : films, séries, animés, mangas, jeux et livres d'après tes goûts, et où les trouver. Gratuit, sans publicité, à essayer sans compte.">
   <meta name="theme-color" content="#0A0A0F">
   <link rel="canonical" href="https://moniris.app/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Iris">
+  <meta property="og:site_name" content="Sukio">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Iris te dit quoi regarder, lire et jouer ensuite">
-  <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres : dis ce que tu as aimé, Iris te propose la suite. Gratuit, à essayer sans compte.">
+  <meta property="og:title" content="Sukio te dit quoi regarder, lire et jouer ensuite">
+  <meta property="og:description" content="Films, séries, animés, mangas, jeux et livres : dis ce que tu as aimé, Sukio te propose la suite. Gratuit, à essayer sans compte.">
   <meta property="og:url" content="https://moniris.app/">
   <meta property="og:image" content="https://moniris.app/app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="app/favicon.ico">
-  <!-- Installer Iris depuis cette page (boutons « Installer Iris », installer.js) : manifeste de l'app web -->
+  <!-- Installer Sukio depuis cette page (boutons « Installer Sukio », installer.js) : manifeste de l'app web -->
   <link rel="manifest" href="app/manifest.webmanifest">
   <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
   <link rel="preload" href="fonts/Fraunces_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -32,12 +32,27 @@
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<!-- Dégradés du logo (géométrie : src/components/brand/irisGeometry.ts) et icônes -->
+<!-- Logo (le chat de Sukio) et icônes -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="irisGlow"><stop offset="0" stop-color="#E8AA40" stop-opacity=".47"/><stop offset="1" stop-color="#E8AA40" stop-opacity="0"/></radialGradient>
-    <radialGradient id="irisCore" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F5C860"/><stop offset="1" stop-color="#E8AA40"/></radialGradient>
+    <linearGradient id="sukioHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D682"/><stop offset=".55" stop-color="#E8AA40"/><stop offset="1" stop-color="#C9862A"/></linearGradient>
+    <radialGradient id="sukioGlow" cx="50" cy="52" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8AA40" stop-opacity=".42"/><stop offset="1" stop-color="#E8AA40" stop-opacity="0"/></radialGradient>
   </defs>
+  <!-- Le chat détective, symbole de Sukio (D17) : tracés de src/components/brand/sukioGeometry.ts, carré resserré -->
+  <symbol id="sukio-cat" viewBox="12 9.5 76 76">
+    <circle cx="50" cy="52" r="36" fill="url(#sukioGlow)"/>
+    <path d="M18 60 C18 47 20 38 23 31 L26 15 Q27 11 31 13 L44 26 C47.5 25.3 52.5 25.3 56 26 L69 13 Q73 11 74 15 L77 31 C80 38 82 47 82 60 C82 75 68 84 50 84 C32 84 18 75 18 60 Z" fill="url(#sukioHead)"/>
+    <path d="M28.5 30 L29.6 20.5 L37 27.2 Z M71.5 30 L70.4 20.5 L63 27.2 Z" fill="#D3912F" stroke="#D3912F" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="62" cy="54" r="10.5" fill="#FBE3A6"/>
+    <path d="M62 60.6 C62 60.6 55.76 56.76 55.76 52.44 C55.76 50.04 57.44 48.6 59.36 48.6 C60.68 48.6 61.64 49.44 62 50.28 C62.36 49.44 63.32 48.6 64.64 48.6 C66.56 48.6 68.24 50.04 68.24 52.44 C68.24 56.76 62 60.6 62 60.6 Z" fill="#2A0F18"/>
+    <path d="M55.2 49.6 Q56.6 46.6 59.6 45.6" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="none" stroke="#2A0F18" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28.5 56 Q34.5 47.5 40.5 56" stroke-width="4.6"/>
+      <circle cx="62" cy="54" r="12.5" stroke-width="4.6"/>
+      <path d="M71 63 L77.5 69.5" stroke-width="6.8"/>
+      <path d="M42.5 69.5 Q48 72.5 53.2 67.2" stroke-width="4"/>
+    </g>
+  </symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
@@ -69,25 +84,19 @@
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#contenu" aria-label="Iris, haut de la page">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/>
-        <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41" opacity=".4"/>
-        <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72" opacity=".7"/>
-        <circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/>
-        <circle cx="79.85" cy="14.43" r="3.56" fill="#F5C860"/>
-      </svg>
-      <span>IRIS</span>
+    <a class="brand" href="#contenu" aria-label="Sukio, haut de la page">
+      <svg viewBox="12 9.5 76 76" aria-hidden="true"><use href="#sukio-cat"/></svg>
+      <span>SUKIO</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#exemple">Un exemple</a>
-      <a href="#fonctions">Ce qu'Iris t'apporte</a>
+      <a href="#fonctions">Ce que Sukio t'apporte</a>
       <a href="#comment">Comment ça marche</a>
       <a href="#installer">Installer</a>
       <a href="#questions">Questions</a>
       <a href="a-propos/">À propos</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="app/">Ouvrir Iris</a>
+    <a class="btn btn-gold btn-sm" href="app/">Ouvrir Sukio</a>
   </div>
 </header>
 
@@ -96,16 +105,16 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill"><span class="dot"></span>Gratuite et sans publicité</span>
-        <h1>Iris te dit quoi regarder, lire et jouer <em>ensuite</em>.</h1>
-        <p class="lead">Films, séries, animés, mangas, jeux vidéo et livres : dis ce que tu as aimé, Iris te propose la suite,
+        <span class="pill"><span class="dot"></span>Gratuit et sans publicité</span>
+        <h1>Sukio te dit quoi regarder, lire et jouer <em>ensuite</em>.</h1>
+        <p class="lead">Films, séries, animés, mangas, jeux vidéo et livres : dis ce que tu as aimé, Sukio te propose la suite,
           d'un univers à l'autre, et te dit où la trouver. Tu en parles ensuite avec tes amis.</p>
         <div class="ctas">
           <a class="btn btn-gold" href="app/">Essayer sans compte</a>
           <a class="btn btn-ghost" id="install" data-install href="app/?install=1">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Iris</a>
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Sukio</a>
         </div>
-        <p class="note" id="install-note" data-install-note>Deux minutes pour tes premières recommandations, sans e-mail. Iris s'ouvre dans ton navigateur, sur téléphone et ordinateur : rien à télécharger.</p>
+        <p class="note" id="install-note" data-install-note>Deux minutes pour tes premières recommandations, sans e-mail. Sukio s'ouvre dans ton navigateur, sur téléphone et ordinateur : rien à télécharger.</p>
       </div>
 
       <div class="stage" aria-hidden="true">
@@ -113,7 +122,7 @@
           <div class="screen">
             <div class="notch"></div>
             <div class="ph-head">
-              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/><circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="4" opacity=".4"/><circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="4.5" opacity=".7"/><circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/></svg>
+              <svg viewBox="12 9.5 76 76"><use href="#sukio-cat"/></svg>
               <b>Explorer</b>
             </div>
             <div class="ph-tabs"><span class="on">Tous</span><span>Films</span><span>Séries</span><span>Animés</span></div>
@@ -146,7 +155,7 @@
             </div>
           </div>
         </div>
-        <div class="float f1"><span class="ic"><svg class="icon"><use href="#i-star"/></svg></span><span><b>Iris Picks du jour</b><small>6 œuvres choisies pour toi</small></span></div>
+        <div class="float f1"><span class="ic"><svg class="icon"><use href="#i-star"/></svg></span><span><b>Sukio Picks du jour</b><small>6 œuvres choisies pour toi</small></span></div>
         <div class="float f2"><span class="ic"><svg class="icon"><use href="#i-play"/></svg></span><span><b>Sur tes plateformes</b><small>Où regarder, près de chez toi</small></span></div>
         <div class="float f3"><span class="thumb"><img src="https://image.tmdb.org/t/p/w342/ypS7R36Vjcn51zZsXsta5onnaCo.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450"></span><span><b>Tu l'as vu ?</b><small>Arcane · Vu et aimé</small></span></div>
       </div>
@@ -166,7 +175,7 @@
       <div class="center reveal">
         <p class="kicker">Un exemple réel</p>
         <h2 class="title">Trois œuvres aimées, deux genres, et la suite.</h2>
-        <p class="sub">Voici ce qu'Iris a répondu le 30 décembre 2026 à un essai sans compte, réglé sur les films, les séries, les
+        <p class="sub">Voici ce que Sukio a répondu le 30 décembre 2026 à un essai sans compte, réglé sur les films, les séries, les
           animés et les jeux.</p>
       </div>
       <div class="ex reveal">
@@ -180,7 +189,7 @@
           <p class="tastes"><span>Science-fiction</span><span>Aventure</span></p>
         </div>
         <div class="ex-out">
-          <h3>Elle a proposé</h3>
+          <h3>Il a proposé</h3>
           <ul class="recos">
             <li class="c-movie"><img src="https://image.tmdb.org/t/p/w342/hSfuKPtyEryeFzapZ8UgZd4aESu.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><div><small>Film</small><b>Avengers : Infinity War</b><p>Parce que tu as aimé «&nbsp;Avengers : Doomsday&nbsp;»</p></div><strong>75 %</strong></li>
             <li class="c-tv"><img src="https://image.tmdb.org/t/p/w342/cQlhImExKeGvmzsGqBkdHUdnMiG.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><div><small>Série</small><b>Star Wars: The Clone Wars</b><p>Parce que tu aimes Aventure et Science-fiction</p></div><strong>75 %</strong></li>
@@ -190,7 +199,7 @@
         </div>
       </div>
       <div class="how">
-        <div class="reveal"><h3>D'où viennent ces idées ?</h3><p>De ce que tu as aimé, passé ou noté. Iris en tire tes genres, tes thèmes,
+        <div class="reveal"><h3>D'où viennent ces idées ?</h3><p>De ce que tu as aimé, passé ou noté. Sukio en tire tes genres, tes thèmes,
           les ambiances et les créateurs que tu apprécies, puis cherche les œuvres qui s'en approchent.</p></div>
         <div class="reveal"><h3>Pourquoi celle-ci ?</h3><p>Dans l'Explorer, chaque carte porte sa raison, en une ligne. Une carte sur dix est
           un «&nbsp;pari&nbsp;» : une œuvre différente de tes habitudes, signalée comme telle.</p></div>
@@ -205,7 +214,7 @@
     <div class="wrap center reveal">
       <p class="kicker">Six univers</p>
       <h2 class="title">Un seul profil de goûts pour tout ce que tu aimes.</h2>
-      <p class="sub">Tes goûts te suivent d'un univers à l'autre, et Iris te signale les adaptations : le livre d'un film, le manga
+      <p class="sub">Tes goûts te suivent d'un univers à l'autre, et Sukio te signale les adaptations : le livre d'un film, le manga
         d'un animé.</p>
     </div>
     <div class="wrap uni reveal">
@@ -218,11 +227,11 @@
     </div>
   </section>
 
-  <!-- ── Ce qu'Iris apporte ── -->
+  <!-- ── Ce que Sukio apporte ── -->
   <section id="fonctions">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">Ce qu'Iris t'apporte</p>
+        <p class="kicker">Ce que Sukio t'apporte</p>
         <h2 class="title">Moins de temps à chercher, plus de temps à aimer.</h2>
       </div>
       <div class="bento">
@@ -240,9 +249,9 @@
         </article>
         <article class="f reveal">
           <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
-          <h3>Calibrée en 2 minutes</h3>
+          <h3>Calibré en 2 minutes</h3>
           <p>Dis ce que tu as pensé de quelques œuvres connues : tes cartes s'ajustent tout de suite. Ce que tu préfères éviter,
-            Iris le met de côté, sans t'enfermer.</p>
+            Sukio le met de côté, sans t'enfermer.</p>
           <div class="demo ask" aria-hidden="true">
             <div class="ask-head"><img src="https://image.tmdb.org/t/p/w342/hVVxgGZFR3JaXmkstnG1IR9Qbt6.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><div><small class="fine">Tu l'as vu ?</small><b>Breaking Bad</b><small class="fine">Série · 2008</small></div></div>
             <div class="row"><span class="on">Vu et aimé</span><span>Vu, pas aimé</span><span>Pas vu</span></div>
@@ -251,14 +260,14 @@
         <article class="f reveal">
           <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
           <h3>Où le regarder</h3>
-          <p>Iris te montre où trouver chaque film, série ou animé dans ton pays, et met en avant ce qui est déjà sur tes plateformes.</p>
+          <p>Sukio te montre où trouver chaque film, série ou animé dans ton pays, et met en avant ce qui est déjà sur tes plateformes.</p>
           <div class="demo plats" aria-hidden="true"><span class="home">Netflix · chez toi</span><span>Prime Video</span><span>Disney+</span><span>Crunchyroll</span></div>
           <p class="fine">Disponibilités : JustWatch.</p>
         </article>
         <article class="f reveal">
           <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
           <h3>Ta sélection du jour</h3>
-          <p>Chaque jour, Iris Picks : six œuvres choisies pour toi, les mêmes sur ton téléphone et ton ordinateur.</p>
+          <p>Chaque jour, Sukio Picks : six œuvres choisies pour toi, les mêmes sur ton téléphone et ton ordinateur.</p>
           <div class="demo grid6" aria-hidden="true">
             <img src="https://image.tmdb.org/t/p/w342/boAUuJBeID7VNp4L7LNMQs8mfQS.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><img src="https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30013-BeslEMqiPhlk.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><img src="https://image.tmdb.org/t/p/w342/4pMd9VAdqm96KA2W4X8yetgc7EF.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async">
             <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><img src="https://covers.openlibrary.org/b/id/11481354-L.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg" referrerpolicy="no-referrer" alt="" width="300" height="450" loading="lazy" decoding="async">
@@ -267,7 +276,7 @@
         <article class="f reveal">
           <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
           <h3>Rien ne t'échappe</h3>
-          <p>Iris te prévient quand une œuvre de ta liste sort, et te demande si tu as vu ce que tu avais mis de côté.</p>
+          <p>Sukio te prévient quand une œuvre de ta liste sort, et te demande si tu as vu ce que tu avais mis de côté.</p>
           <div class="demo" aria-hidden="true">
             <div class="notif"><svg class="icon"><use href="#i-bell"/></svg><span><b>Sortie aujourd'hui</b><small>Une œuvre de ta liste est disponible</small></span></div>
             <div class="notif"><svg class="icon"><use href="#i-eye"/></svg><span><b>Tu l'as vu ?</b><small>Dis-nous ce que tu en as pensé</small></span></div>
@@ -317,17 +326,17 @@
     <div class="wrap">
       <div class="reveal">
         <p class="kicker">Tes données</p>
-        <h2 class="title">Iris travaille pour toi, pas pour des annonceurs.</h2>
+        <h2 class="title">Sukio travaille pour toi, pas pour des annonceurs.</h2>
       </div>
       <div class="trust">
-        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-noads"/></svg><b>Gratuite et sans publicité</b><p>Personne ne paie pour apparaître dans tes recommandations.</p></div>
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-noads"/></svg><b>Gratuit et sans publicité</b><p>Personne ne paie pour apparaître dans tes recommandations.</p></div>
         <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>Ni revente ni pistage</b><p>Pas d'outil de mesure d'audience, pas de cookie publicitaire.</p></div>
-        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><b>Hébergée en Europe</b><p>Tes données restent dans l'Union européenne (Allemagne).</p></div>
+        <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><b>Hébergé en Europe</b><p>Tes données restent dans l'Union européenne (Allemagne).</p></div>
         <div class="t reveal"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><b>Tu gardes la main</b><p>Supprime ton compte et tes données à tout moment, depuis l'app.</p></div>
       </div>
       <div class="next reveal">
         <h3>Et demain ?</h3>
-        <p>Aujourd'hui, Iris coûte peu à faire tourner et l'équipe prend ces frais en charge. Avec plus de monde, il faudra les financer : ce sera par des options payantes
+        <p>Aujourd'hui, Sukio coûte peu à faire tourner et l'équipe prend ces frais en charge. Avec plus de monde, il faudra les financer : ce sera par des options payantes
           facultatives et, peut-être, des liens d'achat clairement signalés. Les recommandations resteront gratuites, personne ne pourra
           payer pour y apparaître et tes données ne seront pas vendues. <a href="a-propos/#demain">Ce qui est prévu</a></p>
       </div>
@@ -339,22 +348,18 @@
   <section id="installer">
     <div class="wrap">
       <div class="install reveal">
-        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41"/>
-          <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72"/>
-          <circle cx="50" cy="50" r="13.93" fill="#E8AA40"/>
-        </svg>
+        <svg class="mark" viewBox="12 9.5 76 76" aria-hidden="true"><use href="#sukio-cat"/></svg>
         <p class="kicker">Installer</p>
-        <h2 class="title">Iris sur ton écran d'accueil, en un geste.</h2>
-        <p class="sub">Iris est une app web : elle n'est pas encore sur le Play Store ni sur l'App Store. Tu l'ajoutes depuis ton navigateur ; elle
+        <h2 class="title">Sukio sur ton écran d'accueil, en un geste.</h2>
+        <p class="sub">Sukio est une app web : il n'est pas encore sur le Play Store ni sur l'App Store. Tu l'ajoutes depuis ton navigateur ; il
           a alors son icône, s'ouvre en plein écran et t'envoie des notifications. Tu peux aussi l'utiliser sans rien installer.</p>
         <div class="devices">
-          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><b>Android</b><p>Touche « Installer Iris » : Chrome l'ajoute à tes applications.</p></div>
-          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><b>iPhone et iPad</b><p>Touche « Installer Iris », puis suis les gestes : Partager, « Sur l'écran d'accueil », Ajouter.</p></div>
-          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><b>Ordinateur</b><p>Dans Chrome ou Edge, Iris s'ouvre dans sa propre fenêtre, à un clic.</p></div>
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><b>Android</b><p>Touche « Installer Sukio » : Chrome l'ajoute à tes applications.</p></div>
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><b>iPhone et iPad</b><p>Touche « Installer Sukio », puis suis les gestes : Partager, « Sur l'écran d'accueil », Ajouter.</p></div>
+          <div class="d"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><b>Ordinateur</b><p>Dans Chrome ou Edge, Sukio s'ouvre dans sa propre fenêtre, à un clic.</p></div>
         </div>
         <div class="ctas">
-          <a class="btn btn-gold" data-install href="app/?install=1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Iris</a>
+          <a class="btn btn-gold" data-install href="app/?install=1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Installer Sukio</a>
           <a class="btn btn-ghost" href="app/">Essayer dans le navigateur</a>
         </div>
         <p class="note" data-install-note>Un seul compte pour Android, iPhone et ordinateur.</p>
@@ -370,39 +375,39 @@
         <h2 class="title">Tu te demandes peut-être…</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Iris est-elle vraiment gratuite ?</summary>
+        <details><summary>Sukio est-il vraiment gratuit ?</summary>
           <p>Oui, et sans publicité. Personne ne paie pour apparaître dans tes recommandations.</p></details>
-        <details><summary>Comment Iris compte-t-elle durer ?</summary>
-          <p>Aujourd'hui, Iris coûte peu à faire tourner et l'équipe prend ces frais en charge. Avec plus de monde, des options payantes facultatives pourront les financer ; les
+        <details><summary>Comment Sukio compte-t-il durer ?</summary>
+          <p>Aujourd'hui, Sukio coûte peu à faire tourner et l'équipe prend ces frais en charge. Avec plus de monde, des options payantes facultatives pourront les financer ; les
             recommandations resteront gratuites. Tes listes sont à toi : avec un compte, tu peux en télécharger une copie à tout moment
-            (Paramètres, « Tes données »). Si Iris devait s'arrêter un jour, nous te préviendrions à l'avance pour que tu puisses le
+            (Paramètres, « Tes données »). Si Sukio devait s'arrêter un jour, nous te préviendrions à l'avance pour que tu puisses le
             faire. <a href="a-propos/#demain">En savoir plus</a></p></details>
         <details><summary>Faut-il créer un compte ?</summary>
           <p>Pas pour essayer : touche « Essayer sans compte », dis ce que tu aimes et découvre tes premières recommandations, sans
             e-mail ni mot de passe. Pour garder tes goûts et ta liste, suivre tes amis et leur écrire, crée ton compte en 30 secondes
             (adresse e-mail, ou Google dans le navigateur). Il faut avoir 13 ans ou plus. Un essai sans visite pendant 30 jours est
             effacé. Le même compte fonctionne sur Android, iPhone et ordinateur.</p></details>
-        <details><summary>« Installer Iris », c'est une vraie application ?</summary>
+        <details><summary>« Installer Sukio », c'est une vraie application ?</summary>
           <p>C'est une app web : le bouton l'ajoute à ton téléphone ou à ton ordinateur depuis le navigateur, sans passer par le Play Store
-            ni l'App Store, où Iris n'est pas encore. Elle a son icône, s'ouvre en plein écran et envoie des notifications. Tu la retires
+            ni l'App Store, où Sukio n'est pas encore. Il a son icône, s'ouvre en plein écran et envoie des notifications. Tu le retires
             comme n'importe quelle application.</p></details>
         <details><summary>Ça marche sur iPhone ?</summary>
-          <p>Oui, dans Safari : ouvre Iris, touche Partager puis « Sur l'écran d'accueil ». Iris s'ouvre ensuite depuis son icône,
+          <p>Oui, dans Safari : ouvre Sukio, touche Partager puis « Sur l'écran d'accueil ». Sukio s'ouvre ensuite depuis son icône,
             en plein écran.</p></details>
-        <details><summary>Comment Iris choisit-elle ce qu'elle me propose ?</summary>
+        <details><summary>Comment Sukio choisit-il ce qu'il me propose ?</summary>
           <p>À partir de ce que tu as dit aimer à l'inscription, puis de tout ce que tu fais : les œuvres gardées ou passées, tes
-            avis, ce que tu as vu, ta liste. Iris en tire tes genres, tes thèmes, les ambiances et les créateurs que tu apprécies. Le
+            avis, ce que tu as vu, ta liste. Sukio en tire tes genres, tes thèmes, les ambiances et les créateurs que tu apprécies. Le
             pourcentage compare les genres d'une œuvre avec les tiens : 50 %, c'est neutre, et plus il monte, plus l'œuvre a les genres
             que tu préfères ; l'avis du public compte un peu. <a href="#exemple">Voir un exemple réel</a></p></details>
         <details><summary>Et sans connexion ?</summary>
           <p>Une fois ouverte au moins une fois, la version web s'ouvre aussi sans réseau et montre ce qu'elle affichait la
             dernière fois.</p></details>
         <details><summary>Que faites-vous de mes données ?</summary>
-          <p>Seulement ce qu'il faut pour faire marcher Iris, hébergé dans l'Union européenne. Tout est détaillé dans la
+          <p>Seulement ce qu'il faut pour faire marcher Sukio, hébergé dans l'Union européenne. Tout est détaillé dans la
             <a href="confidentialite/">politique de confidentialité</a>, et tu peux
             <a href="suppression-compte/">supprimer ton compte</a> à tout moment.</p></details>
       </div>
-      <p class="more center reveal">Une autre question ? <a href="aide/">Consulte l'aide</a>, ou découvre <a href="a-propos/">qui fait Iris</a>.</p>
+      <p class="more center reveal">Une autre question ? <a href="aide/">Consulte l'aide</a>, ou découvre <a href="a-propos/">qui fait Sukio</a>.</p>
     </div>
   </section>
 </main>
@@ -411,20 +416,14 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#contenu" aria-label="Iris, haut de la page">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/>
-            <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41" opacity=".4"/>
-            <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72" opacity=".7"/>
-            <circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/>
-            <circle cx="79.85" cy="14.43" r="3.56" fill="#F5C860"/>
-          </svg>
-          <span>IRIS</span>
+        <a class="brand" href="#contenu" aria-label="Sukio, haut de la page">
+          <svg viewBox="12 9.5 76 76" aria-hidden="true"><use href="#sukio-cat"/></svg>
+          <span>SUKIO</span>
         </a>
-        <p class="tagline">Tes goûts. Tes découvertes. Ton Iris.</p>
+        <p class="tagline">Tes goûts. Tes découvertes. Ton Sukio.</p>
       </div>
       <ul>
-        <li><a href="app/">Ouvrir Iris</a></li>
+        <li><a href="app/">Ouvrir Sukio</a></li>
         <li><a href="#installer">Installer</a></li>
         <li><a href="a-propos/">À propos</a></li>
         <li><a href="aide/">Aide</a></li>
@@ -437,8 +436,8 @@
     </div>
     <p class="credits">Fiches et affiches des œuvres : TMDB, AniList, IGDB, Open Library ; les affiches appartiennent à leurs
       ayants droit. Disponibilités : JustWatch.
-      Iris utilise l'API de TMDB sans être approuvée ni certifiée par TMDB. Polices Fraunces et Inter (SIL Open Font License).<br>
-      © 2026 l'équipe Iris.</p>
+      Sukio utilise l'API de TMDB sans être approuvé ni certifié par TMDB. Polices Fraunces et Inter (SIL Open Font License).<br>
+      © 2026 l'équipe Sukio.</p>
   </div>
 </footer>
 </body>

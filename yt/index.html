@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Iris — lecteur vidéo</title>
+<title>Sukio — lecteur vidéo</title>
 <!--
-  Lecteur des bandes-annonces de l'app Iris sur téléphone (audit sécurité C3, 25/12/2026).
+  Lecteur des bandes-annonces de l'app Sukio sur téléphone (audit sécurité C3, 25/12/2026).
   L'app (react-native-youtube-iframe, propriété baseUrlOverride dans src/components/media/YoutubePlayer.tsx)
   ouvre cette page dans une WebView avec ?data=<réglages en JSON>, au même format que la page d'origine de la
   bibliothèque (https://lonelycpp.github.io/react-native-youtube-iframe/iframe_v2.html), qu'elle remplace :
   - la vidéo vient de www.youtube-nocookie.com (mode « confidentialité renforcée » de YouTube) ;
-  - la page est servie par Iris, plus par le site personnel de l'auteur de la bibliothèque ;
+  - la page est servie par Sukio, plus par le site personnel de l'auteur de la bibliothèque ;
   - les commandes de l'app (lecture, pause, son) sont comprises sous les deux formes envoyées par la
     bibliothèque 2.4.1 (mot seul ou JSON {"eventName": …}), sur window ET document (Android) ;
   - l'identifiant de la vidéo est vérifié ; aucune donnée n'est écrite dans la page (pas d'innerHTML).

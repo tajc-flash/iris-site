@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>À propos d'Iris</title>
-  <meta name="description" content="Pourquoi Iris existe, comment elle choisit ce qu'elle te propose, qui la fait et comment elle compte durer.">
+  <title>À propos de Sukio</title>
+  <meta name="description" content="Pourquoi Sukio existe, comment il choisit ce qu'il te propose, qui le fait et comment il compte durer.">
   <meta name="theme-color" content="#0A0A0F">
   <link rel="canonical" href="https://moniris.app/a-propos/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Iris">
+  <meta property="og:site_name" content="Sukio">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="À propos d'Iris">
-  <meta property="og:description" content="Pourquoi Iris existe, comment elle choisit, qui la fait et comment elle compte durer.">
+  <meta property="og:title" content="À propos de Sukio">
+  <meta property="og:description" content="Pourquoi Sukio existe, comment il choisit, qui le fait et comment il compte durer.">
   <meta property="og:url" content="https://moniris.app/a-propos/">
   <meta property="og:image" content="https://moniris.app/app/og-image.png">
   <link rel="icon" href="../app/favicon.ico">
@@ -22,31 +22,40 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="irisGlow"><stop offset="0" stop-color="#E8AA40" stop-opacity=".47"/><stop offset="1" stop-color="#E8AA40" stop-opacity="0"/></radialGradient>
-    <radialGradient id="irisCore" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F5C860"/><stop offset="1" stop-color="#E8AA40"/></radialGradient>
+    <linearGradient id="sukioHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D682"/><stop offset=".55" stop-color="#E8AA40"/><stop offset="1" stop-color="#C9862A"/></linearGradient>
+    <radialGradient id="sukioGlow" cx="50" cy="52" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8AA40" stop-opacity=".42"/><stop offset="1" stop-color="#E8AA40" stop-opacity="0"/></radialGradient>
   </defs>
+  <!-- Le chat détective, symbole de Sukio (D17) : tracés de src/components/brand/sukioGeometry.ts, carré resserré -->
+  <symbol id="sukio-cat" viewBox="12 9.5 76 76">
+    <circle cx="50" cy="52" r="36" fill="url(#sukioGlow)"/>
+    <path d="M18 60 C18 47 20 38 23 31 L26 15 Q27 11 31 13 L44 26 C47.5 25.3 52.5 25.3 56 26 L69 13 Q73 11 74 15 L77 31 C80 38 82 47 82 60 C82 75 68 84 50 84 C32 84 18 75 18 60 Z" fill="url(#sukioHead)"/>
+    <path d="M28.5 30 L29.6 20.5 L37 27.2 Z M71.5 30 L70.4 20.5 L63 27.2 Z" fill="#D3912F" stroke="#D3912F" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="62" cy="54" r="10.5" fill="#FBE3A6"/>
+    <path d="M62 60.6 C62 60.6 55.76 56.76 55.76 52.44 C55.76 50.04 57.44 48.6 59.36 48.6 C60.68 48.6 61.64 49.44 62 50.28 C62.36 49.44 63.32 48.6 64.64 48.6 C66.56 48.6 68.24 50.04 68.24 52.44 C68.24 56.76 62 60.6 62 60.6 Z" fill="#2A0F18"/>
+    <path d="M55.2 49.6 Q56.6 46.6 59.6 45.6" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="none" stroke="#2A0F18" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28.5 56 Q34.5 47.5 40.5 56" stroke-width="4.6"/>
+      <circle cx="62" cy="54" r="12.5" stroke-width="4.6"/>
+      <path d="M71 63 L77.5 69.5" stroke-width="6.8"/>
+      <path d="M42.5 69.5 Q48 72.5 53.2 67.2" stroke-width="4"/>
+    </g>
+  </symbol>
 </svg>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Iris, page d'accueil">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="27.09" fill="url(#irisGlow)"/>
-        <circle cx="50" cy="50" r="46.44" fill="none" stroke="#E8AA40" stroke-width="3.41" opacity=".4"/>
-        <circle cx="50" cy="50" r="29.72" fill="none" stroke="#E8AA40" stroke-width="3.72" opacity=".7"/>
-        <circle cx="50" cy="50" r="13.93" fill="url(#irisCore)"/>
-        <circle cx="79.85" cy="14.43" r="3.56" fill="#F5C860"/>
-      </svg>
-      <span>IRIS</span>
+    <a class="brand" href="../" aria-label="Sukio, page d'accueil">
+      <svg viewBox="12 9.5 76 76" aria-hidden="true"><use href="#sukio-cat"/></svg>
+      <span>SUKIO</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="../#exemple">Un exemple</a>
-      <a href="../#fonctions">Ce qu'Iris t'apporte</a>
+      <a href="../#fonctions">Ce que Sukio t'apporte</a>
       <a href="../#comment">Comment ça marche</a>
       <a href="../#installer">Installer</a>
       <a href="../#questions">Questions</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="../app/">Ouvrir Iris</a>
+    <a class="btn btn-gold btn-sm" href="../app/">Ouvrir Sukio</a>
   </div>
 </header>
 
@@ -54,43 +63,44 @@
   <div class="wrap">
     <p class="kicker">À propos</p>
     <h1>Une app pour trouver la suite, quel que soit le format.</h1>
-    <p class="lead">Iris te conseille des films, des séries, des animés, des mangas, des jeux et des livres d'après un seul profil :
+    <p class="lead">Sukio te conseille des films, des séries, des animés, des mangas, des jeux et des livres d'après un seul profil :
       le tien.</p>
+    <p>Sukio s'appelait d'abord Iris. Même app, mêmes comptes et mêmes listes : seuls le nom et le logo ont changé.</p>
 
-    <h2 id="pourquoi">Pourquoi Iris existe</h2>
+    <h2 id="pourquoi">Pourquoi Sukio existe</h2>
     <p>Après un animé qu'on a adoré, la bonne suite est parfois un jeu ou un roman. Mais chaque service ne conseille que son propre
-      catalogue, et chaque site de notes ne connaît qu'une partie de tes goûts. Iris rassemble tout au même endroit, puis te dit quoi
+      catalogue, et chaque site de notes ne connaît qu'une partie de tes goûts. Sukio rassemble tout au même endroit, puis te dit quoi
       découvrir et où le trouver.</p>
 
-    <h2 id="choix">Comment elle choisit</h2>
-    <p>Iris part de ce que tu as aimé, passé ou noté. Elle en tire tes genres, tes thèmes, les ambiances et les créateurs que tu
+    <h2 id="choix">Comment il choisit</h2>
+    <p>Sukio part de ce que tu as aimé, passé ou noté. Il en tire tes genres, tes thèmes, les ambiances et les créateurs que tu
       apprécies, puis cherche les œuvres qui s'en approchent. Dans l'Explorer, chaque carte porte sa raison.</p>
     <p>Le pourcentage affiché sur une œuvre compare ses genres avec les tiens : 50 %, c'est neutre, et plus il monte, plus l'œuvre a les
       genres que tu préfères. L'avis du public le fait bouger de quelques points, mais ce n'est pas une note de qualité. <a href="../#exemple">Un exemple réel</a> est montré sur la page
       d'accueil.</p>
     <p>Nous n'affichons pas encore de taux de réussite. Il faut pour cela beaucoup de membres qui disent, après coup, s'ils ont aimé ce
-      qu'Iris leur avait proposé, et nous n'en avons pas assez pour donner un chiffre honnête.</p>
+      que Sukio leur avait proposé, et nous n'en avons pas assez pour donner un chiffre honnête.</p>
 
-    <h2 id="equipe">Qui fait Iris</h2>
-    <p>Iris est un petit projet indépendant. Elle n'appartient ni à une plateforme de streaming, ni à un éditeur, ni à un studio : elle
+    <h2 id="equipe">Qui fait Sukio</h2>
+    <p>Sukio est un petit projet indépendant. Il n'appartient ni à une plateforme de streaming, ni à un éditeur, ni à un studio : il
       peut donc te conseiller n'importe quelle œuvre, où qu'elle soit disponible.</p>
     <p>Une idée, un défaut, une question ? Écris à l'équipe :
-      <a href="mailto:atonouewa2022@gmail.com?subject=Iris">atonouewa2022@gmail.com</a>.</p>
+      <a href="mailto:atonouewa2022@gmail.com?subject=Sukio">atonouewa2022@gmail.com</a>.</p>
 
-    <h2 id="demain">Comment Iris compte durer</h2>
+    <h2 id="demain">Comment Sukio compte durer</h2>
     <ul>
-      <li><b>Aujourd'hui</b>, Iris est gratuite et sans publicité. Elle coûte peu à faire tourner et l'équipe prend ces frais en charge.</li>
+      <li><b>Aujourd'hui</b>, Sukio est gratuit et sans publicité. Il coûte peu à faire tourner et l'équipe prend ces frais en charge.</li>
       <li><b>Plus tard</b>, avec plus de monde, il faudra les financer. Nous prévoyons des options payantes facultatives, comme des statistiques plus
         détaillées, et peut-être des liens d'achat clairement signalés.</li>
       <li><b>Ce qui ne changera pas</b> : les recommandations restent gratuites, personne ne paie pour y apparaître et tes données ne sont
         pas vendues.</li>
     </ul>
-    <p>Tes listes sont à toi. Avec un compte, tu peux en télécharger une copie à tout moment (Paramètres, « Tes données »). Si Iris devait
+    <p>Tes listes sont à toi. Avec un compte, tu peux en télécharger une copie à tout moment (Paramètres, « Tes données »). Si Sukio devait
       s'arrêter un jour, nous te préviendrions à l'avance pour que tu puisses le faire.</p>
 
     <h2 id="installer">Où l'utiliser</h2>
-    <p>Iris est une app web : elle s'ouvre dans le navigateur de ton téléphone, de ta tablette ou de ton ordinateur, et tu peux
-      l'<a href="../#installer">ajouter à ton écran d'accueil</a>. Elle n'est pas encore sur le Play Store ni sur l'App Store.</p>
+    <p>Sukio est une app web : il s'ouvre dans le navigateur de ton téléphone, de ta tablette ou de ton ordinateur, et tu peux
+      l'<a href="../#installer">ajouter à ton écran d'accueil</a>. Il n'est pas encore sur le Play Store ni sur l'App Store.</p>
 
     <div class="ctas">
       <a class="btn btn-gold" href="../app/">Essayer sans compte</a>
@@ -103,7 +113,7 @@
   <div class="wrap">
     <div class="foot">
       <ul>
-        <li><a href="../app/">Ouvrir Iris</a></li>
+        <li><a href="../app/">Ouvrir Sukio</a></li>
         <li><a href="../aide/">Aide</a></li>
       </ul>
       <ul>
@@ -112,7 +122,7 @@
         <li><a href="../suppression-compte/">Supprimer son compte et ses données</a></li>
       </ul>
     </div>
-    <p class="credits">© 2026 l'équipe Iris.</p>
+    <p class="credits">© 2026 l'équipe Sukio.</p>
   </div>
 </footer>
 </body>

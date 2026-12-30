@@ -1,11 +1,11 @@
-// Page d'accueil du site (25/12/2026) : boutons « Installer Iris » (attribut data-install).
-// Chrome, Edge, Samsung Internet (Android, ordinateur) : le navigateur annonce qu'Iris (app/manifest.webmanifest)
+// Page d'accueil du site (25/12/2026) : boutons « Installer Sukio » (attribut data-install).
+// Chrome, Edge, Samsung Internet (Android, ordinateur) : le navigateur annonce que Sukio (app/manifest.webmanifest)
 // peut s'installer ; le bouton ouvre alors sa fenêtre d'installation, sans quitter la page.
-// Sinon (iPhone, iPad, Firefox, Safari, navigateur intégré d'une autre app, annonce refusée) : le lien ouvre Iris
+// Sinon (iPhone, iPad, Firefox, Safari, navigateur intégré d'une autre app, annonce refusée) : le lien ouvre Sukio
 // avec ?install=1, qui affiche les gestes à faire pour cet appareil (src/web/InstallApp.web.tsx).
 // Fichier à part (pas de script dans la page) : compatible avec une politique de sécurité du contenu.
 (function () {
-  var DONE = "Iris est installée : ouvre-la depuis ton écran d'accueil ou tes applications.";
+  var DONE = "Sukio est installé : ouvre-le depuis ton écran d'accueil ou tes applications.";
   var deferred = null;
 
   function done() {
